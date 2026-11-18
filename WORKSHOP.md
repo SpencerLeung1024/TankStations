@@ -1,72 +1,49 @@
-# Tank Stations — Player Guide
+# Tank Stations — Player Guide (v0.2)
 
-Salvaged gas and liquid tanks are finally worth hauling home. A Tank Station accepts part-full
-tanks into its hopper and automatically pumps their contents into your ship's own tanks — and at
-higher tiers, out of other ships entirely.
+Salvaged gas and liquid tanks are finally worth hauling home. A Tank Station accepts tanks into its hopper and pumps their contents into your ship's tanks. Higher tiers draw across docking clamps and open space, filter atmosphere, and redeem compact equipment vouchers instead of spawning another 3x3 object in a crowded airlock.
 
 ## Getting one
 
 | Model | How to get it |
-|-------|---------------|
-| Ryokka "GX1" Mk I | Supplies kiosks (always stocked, 1–2 units, a couple grand). Also found on ~30% of derelicts. |
-| Ryokka "GX9" Mk II | Supplies kiosks, ~30% of restocks (~$30k — check back after restock). Rarely on derelicts (~7%). |
-| Ryokka "GX9+" Mk III | Not sold. NPC cargo haulers (Light Tugs, Mesa/Ibex/Ostrich hulls) carry one in the hold. Borrow it. |
-| Corsair "Vampire" Mk IV | ~5% of Belt Pirate gunboats at Ceres (Vector3 / Babak / Pequod refits) carry one. Take it. |
+|---|---|
+| Ryokka "GX1" Mk I | Supplies kiosks (always stocked, 1–2 units). Also found on derelicts. |
+| Ryokka "GX9" Mk II | A 1x1 redemption voucher in supplies-kiosk restocks and, rarely, on derelicts. |
+| Ryokka "GX9+" Mk III | A 1x1 redemption voucher carried by NPC cargo haulers. Borrow it. |
+| Corsair "Vampire" Mk IV | A 1x1 redemption voucher on a small fraction of Belt Pirate gunboats at Ceres. Take it. |
 
-## Using it
+Right-click a Mk II–IV voucher and choose **Redeem**. The voucher is consumed and the uninstalled 3x3 station appears directly in your drag slot. If redemption cannot place the station, the voucher is preserved. Existing loose stations from older saves still work.
 
-1. Install on clear floor (Mk I: 1x1; Mk II–IV: 3x3) and run a power conduit to any edge tile.
-2. Open the hopper (Inventory) and drop in salvaged tanks. Mk I takes one O2 or N2 can;
-   Mk II and up take up to nine gas cans or a single large He3 or D2O canister — the only
-   practical way to move fusion fuel between ships.
-3. Panel: OFF/AUTO/ON knob — the unit runs on AUTO or ON. SLOW = 10% flow. TURBO = 20x flow.
-   REVERSE = fills the cans in the hopper FROM your ship's tanks.
-4. Right-click → Dump Mode: sources keep draining even when your tanks are full, venting the
-   excess into space. On Mk III/IV this is how you strip a target completely dry.
-5. Filling stops at 99.9% of rated pressure — the station cannot burst your tanks. Cans feeding
-   your RCS intakes are filled before other N2 destinations.
-6. Mk III: also drains the tanks of any ship docked or moored to you (stations excluded).
-7. Mk IV: also siphons whatever ship is currently selected (crosshair) on your nav map — no
-   weapons lock needed. Full flow to 50 km, then flow falls off with distance (hard stop at
-   500 km; all configurable). Drains N2, He3, and D2O. The orange nav label beside the target
-   shows remaining kg and the live drain rate. A ship drained dry is kept from despawning so you
-   can board and loot it (configurable) — boarding applies exactly what you took to its real
-   tanks.
+## Using a station
 
-## Gotchas and weird behavior
+1. Install on clear floor (Mk I: 1x1; Mk II–IV: 3x3) and run a power conduit to any edge tile. Installed stations cannot accidentally be picked up through the inventory UI.
+2. Open the hopper and drop in items. Every station uses the same `TIsFitDolly` acceptance rule as a dolly; its own grid dimensions still apply. Non-tank items are allowed and simply sit there doing nothing. The station reads actual gas/liquid contents and physical capacity rather than requiring one exact item ID:
+   - Mk I has one slot for a gas pressure vessel.
+   - Mk II and up have room for up to nine cans or one large tank, including the stock big N2 tank, He3, and D2O.
+   - Generic orange/mixed-gas cans and compatible modded tanks are supported. Gas species move independently.
+   - With Ship's Water installed, potable-water and wastewater tanks are also supported, using that mod's configured capacities.
+3. Panel: **OFF/AUTO/ON** controls operation. **SLOW** is 10% flow. **TURBO** is 20x flow. **REVERSE** fills hopper tanks from your ship.
+4. **Dump Mode** (right-click) keeps draining sources when your tanks are full, venting the excess. Use with care, especially in reverse.
+5. **Filter Mode** (right-click, independent of Dump Mode) draws each gas species from the station's room. In an exposed/void room it draws from the exterior atmosphere synced by the game. Leave it off when you do not intend to vacuum a room.
+6. Ordinary filling stops at 99.9% of rated pressure. RCS-intake cans retain priority for N2.
+7. **Mk III:** also drains tanks aboard non-station ships docked or moored to you.
+8. **Mk IV target selection:**
+   - **Ship:** remote-siphons N2, He3, D2O, and optional H2O. Full flow to 50 km, then falloff to a 500 km hard stop (configurable). Loaded ships use their real tanks; shallow ships use a persistent drain ledger reconciled when you board.
+   - **Planet:** scoops actual atmospheric gases plus D2O-rich condensate, based on your altitude and the body's atmosphere.
+   - **Empty space:** collects He3-rich solar wind.
+   The orange nav label identifies the current siphon/scoop mode and target. Fuel scoop can be disabled in config independently of ship siphoning.
 
-- Stations only operate on ships you OWN. They keep running while you're aboard a derelict or
-  inside a station shop, but a station installed on a ship you don't own won't run.
-- The hopper is picky: O2 cans take O2, N2 cans take N2, and the big canisters take He3/D2O.
-  Unmarked orange cans and CO2 cans are not accepted. A can holding a gas MIXTURE is skimmed —
-  the gas the station wants is drawn out and the rest stays behind.
-- A can drained to "empty" still has a whiff left (the station stops at a small floor).
-- Loose stations keep their contents when uninstalled; damaged stations must be pried open.
-- Siphoning a derelict you have never boarded uses the ship's template values: the random
-  0–100% post-break-in fill and any combat-destroyed tanks are NOT accounted for, so you may
-  pull more fuel than the realized ship would actually have had. There's a config checkbox
-  ("Siphon Unvisited Derelicts") if that offends your inner bean counter.
-- A ship on a plotted torch course may continue its burn even with dry tanks — NPC autopilot is
-  its own beast and mobility kills against maneuvering (RCS) targets are the reliable case.
-  NPCs do not react to being siphoned at range; they can't detect it.
-- Clicking ships on the nav map sips a little fuel from each while a Mk IV is running. A ship
-  only becomes a protected "drain victim" (kept from despawning) once it's meaningfully drained:
-  RCS dry, torch dead, or any resource 90% stripped.
-- Leaving an ATC region recycles that region's NPC ships (vanilla behavior) — a victim you
-  leave behind may be replaced by a fresh, fully-fueled one when you return.
-- Reverse + Dump together will vent YOUR ship's tanks into space. The station is not smart
-  enough to stop you.
-- Idle draw is ~100 W; pumping draws the full rated power. There is no true 0 W state short of
-  switching the circuit off — same as vanilla towing braces.
-- Everything persists through save/load: switch states, dump mode, drain ledgers on victims.
+## Gotchas
 
-## Notes for fellow modders / compatibility
+- Stations operate on ships you own, including while you are aboard another ship. A station on a ship you do not own will not run.
+- A drained can retains a tiny whiff of contents. Dump Mode can deliberately strip sources further and vent whatever has no destination.
+- Siphoning a derelict nobody has boarded uses template/save estimates: random break-in fill and combat-destroyed tanks may not be represented. Disable **Siphon Unvisited Derelicts** for stricter salvage.
+- A meaningfully mobility-killed remote target is protected from normal AI fuel cleanup so you can board it. Leaving an ATC region can still recycle NPCs; scene teardown and ship destruction are not blocked.
+- Reverse + Dump can vent your own ship. Filter + Dump can vacuum a room even after its tanks are full. These are explicit combinations, not safety interlocks.
+- Flow rates, spawn chances, ranges, scoop yields/multipliers, unvisited-derelict policy, victim protection, nav labels, and verbose logging are configurable through BepInEx Configuration Manager.
+- Selling fuel by dragging refuel-kiosk sliders left is **not** included in v0.2. That is a separate finance/transaction feature, not part of the tank-transfer engine.
 
-- Plain data-pack JSON + BepInEx plugin; loads via the community OstranautsWorkshopBepInExBridge
-  (same architecture as Testudo Safe Pump / Ship's Water). No FFU dependency.
-- Ship's Water tanks are currently NOT siphoned and NOT accepted in hoppers (soft dependency is
-  designed but not implemented in this version).
-- Nav-map label pattern courtesy of OrbitMarkers (EddieSM); kiosk-injection and derelict-spawn
-  patterns courtesy of Testudo Safe Pump / Ship's Water (Valtorra). Used with permission.
-- Balance knobs (per-tier flow rates, spawn chances, ranges, derelict siphoning, drain-victim
-  protection, the nav label, verbose logging) are all in the BepInEx config.
+## Mod compatibility
+
+Plain data-pack JSON plus a BepInEx plugin, loaded through the community Workshop BepInEx bridge. No FFU dependency and no hard Ship's Water dependency. Resource behavior is stat/capability-based rather than item-ID-based, so compatible modded tanks do not need duplicate Tank Stations definitions.
+
+Nav-map label pattern courtesy of OrbitMarkers (EddieSM); kiosk-injection and derelict-spawn patterns courtesy of Testudo Safe Pump / Ship's Water (Valtora), used with permission.

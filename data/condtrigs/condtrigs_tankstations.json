@@ -190,63 +190,53 @@
     "bAND": true
   },
   {
-    "strName": "TIsTankStationFitO2",
+    "strName": "TIsTankStationNotFiltering",
     "strCondName": "",
     "fChance": 1.0,
     "fCount": 1.0,
-    "aReqs": [ "IsVesselO2", "IsRTA" ],
+    "aReqs": [ "IsTankStation", "IsInstalled" ],
+    "aForbids": [ "IsDamaged", "IsTankStationFilter" ],
+    "aTriggers": [],
+    "bAND": true
+  },
+  {
+    "strName": "TIsTankStationFiltering",
+    "strCondName": "",
+    "fChance": 1.0,
+    "fCount": 1.0,
+    "aReqs": [ "IsTankStation", "IsInstalled", "IsTankStationFilter" ],
+    "aForbids": [ "IsDamaged" ],
+    "aTriggers": [],
+    "bAND": true
+  },
+  {
+    "strName": "TIsTankStationVoucherT2",
+    "strCondName": "",
+    "fChance": 1.0,
+    "fCount": 1.0,
+    "aReqs": [ "IsTankStationVoucher", "IsTankStationVoucherT2" ],
     "aForbids": [],
     "aTriggers": [],
     "bAND": true
   },
   {
-    "strName": "TIsTankStationFitN2",
+    "strName": "TIsTankStationVoucherT3",
     "strCondName": "",
     "fChance": 1.0,
     "fCount": 1.0,
-    "aReqs": [ "IsVesselN2", "IsRTA" ],
+    "aReqs": [ "IsTankStationVoucher", "IsTankStationVoucherT3" ],
     "aForbids": [],
     "aTriggers": [],
     "bAND": true
   },
   {
-    "strName": "TIsTankStationFitHe3",
+    "strName": "TIsTankStationVoucherT4",
     "strCondName": "",
     "fChance": 1.0,
     "fCount": 1.0,
-    "aReqs": [ "IsVesselHe3" ],
-    "aForbids": [ "IsRTA" ],
+    "aReqs": [ "IsTankStationVoucher", "IsTankStationVoucherT4" ],
+    "aForbids": [],
     "aTriggers": [],
     "bAND": true
-  },
-  {
-    "strName": "TIsTankStationFitD2O",
-    "strCondName": "",
-    "fChance": 1.0,
-    "fCount": 1.0,
-    "aReqs": [ "IsVesselH2" ],
-    "aForbids": [ "IsRTA" ],
-    "aTriggers": [],
-    "bAND": true
-  },
-  {
-    "strName": "TIsFitTankStationT1",
-    "strCondName": "",
-    "fChance": 1.0,
-    "fCount": 1.0,
-    "aReqs": [],
-    "aForbids": [],
-    "aTriggers": [ "TIsTankStationFitO2", "TIsTankStationFitN2" ],
-    "bAND": false
-  },
-  {
-    "strName": "TIsFitTankStationT2",
-    "strCondName": "",
-    "fChance": 1.0,
-    "fCount": 1.0,
-    "aReqs": [],
-    "aForbids": [],
-    "aTriggers": [ "TIsTankStationFitO2", "TIsTankStationFitN2", "TIsTankStationFitHe3", "TIsTankStationFitD2O" ],
-    "bAND": false
   }
 ]

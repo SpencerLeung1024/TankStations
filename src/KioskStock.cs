@@ -25,7 +25,7 @@ internal static class KioskStock
         return new string[2]
         {
             "ItmTankStationT1Loose=1.0x1-2",
-            "ItmTankStationT2Loose=" + Plugin.KioskT2Chance.Value.ToString("0.###", CultureInfo.InvariantCulture) + "x1"
+            "ItmTankStationT2Voucher=" + Plugin.KioskT2Chance.Value.ToString("0.###", CultureInfo.InvariantCulture) + "x1"
         };
     }
 

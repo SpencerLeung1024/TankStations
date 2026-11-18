@@ -4,12 +4,11 @@ using Ostranauts.Ships.Commands;
 
 namespace TankStations;
 
-// Keep T4 drain victims from despawning. Vanilla chain: FlyTo.IsOutOfFuelApproximation ->
-// RequestHelp -> AIShipManager.UnregisterShip(ship) [+ FlyTo.TryInstantCleanup backdating
-// IsStale directly], then StarSystem.CleanupStaleShips deletes stale ships. Both entry points
-// are blocked while the ShipCO carries IsTankDrainVictim, so a drained ship sits inert (its AI
-// re-fails FlyTo every 64s - harmless) instead of vanishing before the player can board it.
-// Clear the cond (or disable the config) to release the ship to normal cleanup.
+// Keep T4 drain victims from despawning. In v1.1, AI fuel-failure paths call the private
+// AIShipManager.UnregisterShip(AIShip), while several commands call the protected
+// BaseCommand.TryInstantCleanup to backdate IsStale directly. Block both entry points while
+// the ShipCO carries IsTankDrainVictim. Clear the cond (or disable the config) to release the
+// ship to normal cleanup. Scene teardown is never blocked.
 [HarmonyPatch(typeof(AIShipManager), "UnregisterShip", new System.Type[] { typeof(AIShip) })]
 internal static class Patch_UnregisterShip
 {
@@ -49,10 +48,10 @@ internal static class Patch_UnregisterShip
     }
 }
 
-[HarmonyPatch(typeof(FlyTo), "TryInstantCleanup")]
+[HarmonyPatch(typeof(BaseCommand), "TryInstantCleanup")]
 internal static class Patch_TryInstantCleanup
 {
-    private static bool Prefix(FlyTo __instance)
+    private static bool Prefix(BaseCommand __instance)
     {
         try
         {

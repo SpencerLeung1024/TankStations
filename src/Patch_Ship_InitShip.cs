@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace TankStations;
 
-// Acquisition spawns (derelict T1/T2, hauler T3, COHO pirate T4) and, for milestone 3, dock
+// Acquisition spawns (derelict T1, T2-T4 vouchers on derelicts/haulers/pirates) and
 // reconciliation of the T4 drain ledger when a drained ship loads for real.
 //
 // Spawn approach adapted from Testudo Safe Pump's Patch_Ship_InitShip: Postfix on Ship.InitShip,
@@ -21,6 +21,7 @@ namespace TankStations;
 // - pirates:   template name in the pirate set AND owner == "COHOPirates" (Ceres only).
 // GetShipOwner is StarSystem.dictShipOwners, which is serialized - it survives save/load.
 [HarmonyPatch(typeof(Ship), "InitShip")]
+[HarmonyAfter("com.ostranauts.shipswater")]
 internal static class Patch_Ship_InitShip
 {
     private const float MaxWearFraction = 0.8f;
@@ -50,11 +51,17 @@ internal static class Patch_Ship_InitShip
     {
         try
         {
-            if (__instance == null || __instance.aRooms == null || __instance.aRooms.Count == 0)
+            if (__instance == null)
+            {
+                return;
+            }
+            ShallowFuel.Invalidate(__instance.strRegID);
+            if (__instance.aRooms == null || __instance.aRooms.Count == 0)
             {
                 return; // shallow loads have no items; nothing to spawn into or reconcile
             }
-            ShallowFuel.ReconcileOnLoad(__instance); // milestone 3; no-op without a drain ledger
+            ShallowFuel.ReconcileOnLoad(__instance);
+            ApplyStationMigrations(__instance);
             if (IsPlayerInvolved(__instance))
             {
                 return;
@@ -67,7 +74,7 @@ internal static class Patch_Ship_InitShip
             if (__instance.IsDerelict())
             {
                 // Rarer tier rolls first; a ship gets at most one station.
-                if (!TrySpawn(__instance, strRegID, "|tankstationT2", Plugin.DerelictT2Chance.Value, "ItmTankStationT2Loose", 3))
+                if (!TrySpawn(__instance, strRegID, "|tankstationT2", Plugin.DerelictT2Chance.Value, "ItmTankStationT2Voucher", 1))
                 {
                     TrySpawn(__instance, strRegID, "|tankstationT1", Plugin.DerelictT1Chance.Value, "ItmTankStationT1Loose", 1);
                 }
@@ -84,12 +91,12 @@ internal static class Patch_Ship_InitShip
                 {
                     if (text.EndsWith("Hauler") && HaulerTemplates.Contains(text2))
                     {
-                        TrySpawn(__instance, strRegID, "|tankstationT3", Plugin.HaulerT3Chance.Value, "ItmTankStationT3Loose", 3);
+                        TrySpawn(__instance, strRegID, "|tankstationT3", Plugin.HaulerT3Chance.Value, "ItmTankStationT3Voucher", 1);
                     }
                     //else if (text == "COHOPirates" && PirateTemplates.Contains(text2))
                     else if (text == "BeltPirates" && PirateTemplates.Contains(text2))
                     {
-                        TrySpawn(__instance, strRegID, "|tankstationT4", Plugin.PirateT4Chance.Value, "ItmTankStationT4Loose", 3);
+                        TrySpawn(__instance, strRegID, "|tankstationT4", Plugin.PirateT4Chance.Value, "ItmTankStationT4Voucher", 1);
                     }
                 }
             }
@@ -97,6 +104,25 @@ internal static class Patch_Ship_InitShip
         catch (Exception ex)
         {
             Plugin.Log.LogError("[TankStations] InitShip spawn/reconcile failed: " + ex);
+        }
+    }
+
+    private static void ApplyStationMigrations(Ship ship)
+    {
+        CondTrigger installed = DataHandler.GetCondTrigger("TIsTankStationInstalled");
+        if (installed == null)
+        {
+            return;
+        }
+        List<CondOwner> stations = ship.GetICOs1(installed, bSubObjects: false, bAllowDocked: false, bAllowLocked: true);
+        if (stations == null)
+        {
+            return;
+        }
+        foreach (CondOwner station in stations)
+        {
+            // v0.2: installed appliances must not be pluckable through the inventory UI.
+            station?.SetCondAmount("IsHiddenInv", 1.0);
         }
     }
 
@@ -109,7 +135,7 @@ internal static class Patch_Ship_InitShip
             Verbose(regID + salt, $"Spawn check: {regID} rolled {num2:F3} vs chance {chance:F2} - no {itemName}.");
             return false;
         }
-        if (ShipHasCond(ship, "IsTankStation"))
+        if (ShipHasCond(ship, "IsTankStation") || ShipHasCond(ship, "IsTankStationVoucher"))
         {
             Verbose(regID + salt, "Spawn check: " + regID + " already has a tank station.");
             return false;

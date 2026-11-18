@@ -10,10 +10,13 @@
       "Inventory",
       "GUITankStation",
       "TankStationDumpOn",
-      "TankStationDumpOff"
+      "TankStationDumpOff",
+      "TankStationFilterOn",
+      "TankStationFilterOff"
     ],
     "aStartingConds": [
       "IsInstalled=1.0x1",
+      "IsHiddenInv=1.0x1",
       "IsPowered=1.0x1",
       "IsRYO=1.0x1",
       "IsTankStation=1.0x1",
@@ -34,7 +37,7 @@
       "IsCategoryHVAC=1.0x1",
       "IsSignalable=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT1",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 1,
     "nContainerWidth": 1,
     "aUpdateCommands": [
@@ -87,7 +90,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT1",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 1,
     "nContainerWidth": 1,
     "aUpdateCommands": [
@@ -110,6 +113,7 @@
     ],
     "aStartingConds": [
       "IsInstalled=1.0x1",
+      "IsHiddenInv=1.0x1",
       "IsDamaged=1.0x1",
       "IsRYO=1.0x1",
       "IsTankStation=1.0x1",
@@ -127,7 +131,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT1",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 1,
     "nContainerWidth": 1,
     "aUpdateCommands": [
@@ -168,7 +172,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT1",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 1,
     "nContainerWidth": 1,
     "aUpdateCommands": [
@@ -190,10 +194,13 @@
       "Inventory",
       "GUITankStation",
       "TankStationDumpOn",
-      "TankStationDumpOff"
+      "TankStationDumpOff",
+      "TankStationFilterOn",
+      "TankStationFilterOff"
     ],
     "aStartingConds": [
       "IsInstalled=1.0x1",
+      "IsHiddenInv=1.0x1",
       "IsPowered=1.0x1",
       "IsRYO=1.0x1",
       "IsTankStation=1.0x1",
@@ -215,7 +222,7 @@
       "IsCategoryHVAC=1.0x1",
       "IsSignalable=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -269,7 +276,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -292,6 +299,7 @@
     ],
     "aStartingConds": [
       "IsInstalled=1.0x1",
+      "IsHiddenInv=1.0x1",
       "IsDamaged=1.0x1",
       "IsRYO=1.0x1",
       "IsTankStation=1.0x1",
@@ -310,7 +318,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -352,7 +360,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -374,10 +382,13 @@
       "Inventory",
       "GUITankStation",
       "TankStationDumpOn",
-      "TankStationDumpOff"
+      "TankStationDumpOff",
+      "TankStationFilterOn",
+      "TankStationFilterOff"
     ],
     "aStartingConds": [
       "IsInstalled=1.0x1",
+      "IsHiddenInv=1.0x1",
       "IsPowered=1.0x1",
       "IsRYO=1.0x1",
       "IsTankStation=1.0x1",
@@ -399,7 +410,7 @@
       "IsCategoryHVAC=1.0x1",
       "IsSignalable=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -453,7 +464,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -476,6 +487,7 @@
     ],
     "aStartingConds": [
       "IsInstalled=1.0x1",
+      "IsHiddenInv=1.0x1",
       "IsDamaged=1.0x1",
       "IsRYO=1.0x1",
       "IsTankStation=1.0x1",
@@ -494,7 +506,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -536,7 +548,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -551,17 +563,20 @@
     "strName": "ItmTankStationT4",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Corsair \"Vampire\" Tank Station Mk IV",
-    "strDesc": "Some say this is the product of a stolen Ryokka tank station and Belt Pirate ingenuity. Others say it works on witchcraft. On top of everything the Mk III does, the Mk IV establishes a connection with any selected ship and siphons its reserves across open space. It has a short range and is best used on targets that can't fight back. However, it can be used at reduced effectiveness outside the range of sensors or guns, an ability feared by all factions across Ceres. Wire it to ship power and set the panel to AUTO or ON. With DUMP MODE on (right-click the unit), sources keep draining even when your tanks are full, venting the excess. Useful if you want to leave your target stranded in the black.",
+    "strDesc": "Some say this is the product of a stolen Ryokka tank station and Belt Pirate ingenuity. Others say it works on witchcraft. On top of everything the Mk III does, the Mk IV establishes a connection with any selected ship and siphons its reserves across open space. It has a short range and is best used on targets that can't fight back. However, it can be used at reduced effectiveness outside the range of sensors or guns, an ability feared by all factions across Ceres. Wire it to ship power and set the panel to AUTO or ON. With DUMP MODE on (right-click the unit), sources keep draining even when your tanks are full, venting the excess. Useful if you want to leave your target stranded in the black. Select a planet to condense D2O and atmospheric gases, or empty space to collect He3 from the solar wind. Filter Mode on any mark draws gas from the room or exposed atmosphere.",
     "strItemDef": "ItmTankStationT4",
     "strType": "Item",
     "aInteractions": [
       "Inventory",
       "GUITankStation",
       "TankStationDumpOn",
-      "TankStationDumpOff"
+      "TankStationDumpOff",
+      "TankStationFilterOn",
+      "TankStationFilterOff"
     ],
     "aStartingConds": [
       "IsInstalled=1.0x1",
+      "IsHiddenInv=1.0x1",
       "IsPowered=1.0x1",
       "IsTankStation=1.0x1",
       "IsTankStationT4=1.0x1",
@@ -582,7 +597,7 @@
       "IsCategoryHVAC=1.0x1",
       "IsSignalable=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -635,7 +650,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -658,6 +673,7 @@
     ],
     "aStartingConds": [
       "IsInstalled=1.0x1",
+      "IsHiddenInv=1.0x1",
       "IsDamaged=1.0x1",
       "IsTankStation=1.0x1",
       "IsTankStationT4=1.0x1",
@@ -675,7 +691,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -716,7 +732,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitTankStationT2",
+    "strContainerCT": "TIsFitDolly",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -726,5 +742,77 @@
       "drag", "Blank"
     ],
     "strPortraitImg": "ItmTankStationT4DmgLoose"
+  },
+  {
+    "strName": "ItmTankStationT2Voucher",
+    "strNameShort": "GX9 Voucher",
+    "strNameFriendly": "Ryokka GX9 Tank Station Mk II Voucher",
+    "strDesc": "A redeemable equipment voucher for one Ryokka GX9 Tank Station Mk II. Redeem it to place the uninstalled station directly in your drag slot.",
+    "strItemDef": "ItmPaper02Loose",
+    "strType": "Item",
+    "aInteractions": [ "Inventory", "DropItem", "PickupItem", "TankStationRedeemT2" ],
+    "aStartingConds": [
+      "IsTankStationVoucher=1.0x1",
+      "IsTankStationVoucherT2=1.0x1",
+      "IsSalvageValueHigh=1.0x1",
+      "IsHandheld=1.0x1",
+      "IsPocketable=1.0x1",
+      "IsSheet=1.0x1",
+      "IsSolid=1.0x1",
+      "StatBasePrice=1.0x30000.0",
+      "StatMass=1.0x0.003",
+      "StatDamageMax=1.0x1",
+      "IsCategoryMedia=1.0x1"
+    ],
+    "mapSlotEffects": [ "heldL", "HeldItmDefaultSoftL", "heldR", "HeldItmDefaultSoftR" ],
+    "strPortraitImg": "ItmPaper02"
+  },
+  {
+    "strName": "ItmTankStationT3Voucher",
+    "strNameShort": "GX9+ Voucher",
+    "strNameFriendly": "Ryokka GX9+ Tank Station Mk III Voucher",
+    "strDesc": "A redeemable equipment voucher for one Ryokka GX9+ Tank Station Mk III. Redeem it to place the uninstalled station directly in your drag slot.",
+    "strItemDef": "ItmPaper02Loose",
+    "strType": "Item",
+    "aInteractions": [ "Inventory", "DropItem", "PickupItem", "TankStationRedeemT3" ],
+    "aStartingConds": [
+      "IsTankStationVoucher=1.0x1",
+      "IsTankStationVoucherT3=1.0x1",
+      "IsSalvageValueHigh=1.0x1",
+      "IsHandheld=1.0x1",
+      "IsPocketable=1.0x1",
+      "IsSheet=1.0x1",
+      "IsSolid=1.0x1",
+      "StatBasePrice=1.0x45000.0",
+      "StatMass=1.0x0.003",
+      "StatDamageMax=1.0x1",
+      "IsCategoryMedia=1.0x1"
+    ],
+    "mapSlotEffects": [ "heldL", "HeldItmDefaultSoftL", "heldR", "HeldItmDefaultSoftR" ],
+    "strPortraitImg": "ItmPaper02"
+  },
+  {
+    "strName": "ItmTankStationT4Voucher",
+    "strNameShort": "Vampire Voucher",
+    "strNameFriendly": "Corsair Vampire Tank Station Mk IV Voucher",
+    "strDesc": "A redeemable equipment voucher for one Corsair Vampire Tank Station Mk IV. Redeem it to place the uninstalled station directly in your drag slot.",
+    "strItemDef": "ItmPaper02Loose",
+    "strType": "Item",
+    "aInteractions": [ "Inventory", "DropItem", "PickupItem", "TankStationRedeemT4" ],
+    "aStartingConds": [
+      "IsTankStationVoucher=1.0x1",
+      "IsTankStationVoucherT4=1.0x1",
+      "IsSalvageValueHigh=1.0x1",
+      "IsHandheld=1.0x1",
+      "IsPocketable=1.0x1",
+      "IsSheet=1.0x1",
+      "IsSolid=1.0x1",
+      "StatBasePrice=1.0x400000.0",
+      "StatMass=1.0x0.003",
+      "StatDamageMax=1.0x1",
+      "IsCategoryMedia=1.0x1"
+    ],
+    "mapSlotEffects": [ "heldL", "HeldItmDefaultSoftL", "heldR", "HeldItmDefaultSoftR" ],
+    "strPortraitImg": "ItmPaper02"
   }
 ]

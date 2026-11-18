@@ -1,12 +1,11 @@
-
 [
   {
-    "strName" : "Tank Stations",
-    "strAuthor" : "Avix_G",
-    "strModURL" : "",
-    "strGameVersion" : "1.0.1.5",
-    "strModVersion"  : "0.1.0.2",
-    "strNotes"       : "Requires BepInEx.\n\nUPDATE 2026-10-02: Recompiled due to game changes. `void ShipSitu.ResetAccelerations()` -> `void ShipSitu.ResetAccelerations(bool bInternalOnly = true)`\n\nAdds 4 tiers of tank stations that empty specific tanks to refill your ship's tanks. Tier 1 is 1x1 and accepts a single can. Tier 2 is 3x3 and accepts 9 cans, or 1 large tank. Tier 3 adds the behavior of draining from a docked derelict. Tier 4 adds remote draining from a selected ship.The supply kiosk has T1 stations and a 30% chance of a T2 station. You can also find these on derelicts.\nT3 only spawns on hauler ships. Moor to one and \"borrow\" it.\nT4 is rare loot on a Ceres pirate ship.\n\nFlow rates and spawn chances of different tiers are configurable.\n\nThis mod should be safe to install to an existing save. Bad things might happen if you uninstall from a save though. It adds conditions to ships to keep track of drained fuel.\n\nKiosk insertion and derelict spawning logic based on code by Valtora.\nNav map label based on code by EddieSM.\nAlmost all of the code was written by Kimi K3.\n\nSource at https://github.com/SpencerLeung1024/TankStations, MIT license.",
-    "strWorkshopID"  : "3781525653"
+    "strName": "Tank Stations",
+    "strAuthor": "Avix_G",
+    "strModURL": "https://github.com/SpencerLeung1024/TankStations",
+    "strGameVersion": "1.1.0.0",
+    "strModVersion": "0.2.0.0",
+    "strNotes": "Requires BepInEx.\n\nTank Stations v0.2 adds four tiers of transfer pumps for salvaged gas and liquid tanks. T1 handles hopper-to-ship transfer, T2 adds large/liquid tanks, T3 drains docked ships, and T4 siphons a selected ship or scoops a planet/solar wind. Generic mixed-gas, orange, stock big-N2, and compatible modded tanks are supported by contents/capacity rather than item ID. Hoppers use dolly fit rules; non-tank items are inert. Optional Ship's Water integration uses configured tank capacities.\n\nNew in v0.2: opt-in room/exterior Filter Mode, D2O-rich planetary and He3-rich solar-wind scooping, 1x1 T2-T4 redemption vouchers, and inventory-safe installed stations. Flow rates, spawn chances, ranges, and scoop yields are configurable.\n\nExisting v0.1 stations and drain ledgers are intended to migrate in place. Back up saves; do not uninstall the mod and continue a save that uses it. Slider-left fuel selling is not included.\n\nKiosk insertion and derelict spawning logic based on code by Valtora. Nav-map label pattern based on code by EddieSM. Source and documentation at https://github.com/SpencerLeung1024/TankStations (MIT license).",
+    "strWorkshopID": "3781525653"
   }
 ]

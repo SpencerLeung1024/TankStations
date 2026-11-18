@@ -1,5 +1,10 @@
-# .NET intermediate build output (src/bin IS tracked on purpose, for reference)
+# .NET build output
+src/bin/
 src/obj/
+
+# Local API snapshots and test/deployment artifacts
+reference/decompiled/
+artifacts/
 
 # Editor/OS cruft
 *.user
