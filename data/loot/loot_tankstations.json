@@ -17,31 +17,41 @@
   },
   {
     "strName": "CONDTankStationFilterOn",
-    "aCOs": [ "IsTankStationFilter=1.0x1" ],
+    "aCOs": [
+      "IsTankStationFilter=1.0x1"
+    ],
     "aLoots": [],
     "strType": "condition"
   },
   {
     "strName": "CONDTankStationFilterOff",
-    "aCOs": [ "-IsTankStationFilter=1.0x1" ],
+    "aCOs": [
+      "-IsTankStationFilter=1.0x1"
+    ],
     "aLoots": [],
     "strType": "condition"
   },
   {
     "strName": "ItmTankStationT2Voucher",
-    "aCOs": [ "ItmTankStationT2Voucher=1.0x1" ],
+    "aCOs": [
+      "ItmTankStationT2Voucher=1.0x1"
+    ],
     "aLoots": [],
     "strType": "item"
   },
   {
     "strName": "ItmTankStationT3Voucher",
-    "aCOs": [ "ItmTankStationT3Voucher=1.0x1" ],
+    "aCOs": [
+      "ItmTankStationT3Voucher=1.0x1"
+    ],
     "aLoots": [],
     "strType": "item"
   },
   {
     "strName": "ItmTankStationT4Voucher",
-    "aCOs": [ "ItmTankStationT4Voucher=1.0x1" ],
+    "aCOs": [
+      "ItmTankStationT4Voucher=1.0x1"
+    ],
     "aLoots": [],
     "strType": "item"
   },

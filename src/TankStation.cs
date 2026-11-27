@@ -204,9 +204,10 @@ internal static class TankStation
                     double distanceKm = distanceAU * CrewSim.KM_PER_AU;
                     double altitude = Math.Max(0.0, distanceKm - target.bodyOrbit.fRadiusKM);
                     double factor = RangeFactor(altitude);
+                    double groundLevelAU = target.bodyOrbit.fRadiusKM / CrewSim.KM_PER_AU;
                     if (factor > 0.0)
                     {
-                        sources.Add(new ScoopTransferSource(ScoopKind.Planet, target.bodyOrbit.GetAtmosphereAtDistance(distanceAU), factor));
+                        sources.Add(new ScoopTransferSource(ScoopKind.Planet, target.bodyOrbit.GetAtmosphereAtDistance(groundLevelAU), factor));
                     }
                 }
                 else if (target != null && target.Ship == null && target.stellarObj == null && Plugin.EnableFuelScoop.Value)
@@ -403,7 +404,7 @@ internal static class TankStation
             {
                 if (ValidTankOnShip(can, ship, excludedStation) && unique.Add(can))
                 {
-                    result.Add(can); // RCS cans retain priority for N2.
+                    result.Add(can); // RCS cans are prioritized for N2 and are added first.
                 }
             }
         }

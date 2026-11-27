@@ -426,5 +426,89 @@
       "Blank", "Blank", "Blank", "Blank", "Blank",
       "Blank", "Blank", "Blank", "Blank", "Blank"
     ]
+  },
+  {
+    "strName" : "ItmTankStationT2VoucherLoose",
+    "strImg"  : "ItmTankStationT2Voucher",
+    "strImgNorm"  : "ItmPaper01n",
+    "strImgDamaged" : "",
+    "strDmgColor" : "DamageTintWheat",
+    "nDmgMode" : 0,
+    "fDmgCut" : 0.7,
+    "fDmgTrim" : -0.2,
+    "fDmgComplexity" : 1000,
+    "bLerp" : false,
+    "bSinew" : true,
+    "fZScale"  : 0.02,
+    "nCols"  : 1,
+    "aSocketAdds"    : [
+      "TILItemAdds"
+    ],
+    "aSocketForbids"    : [
+      "Blank", "Blank", "Blank",
+      "Blank", "TILItemForbids", "Blank",
+      "Blank", "Blank", "Blank"
+    ],
+    "aSocketReqs"    : [
+      "Blank", "Blank", "Blank",
+      "Blank", "Blank", "Blank",
+      "Blank", "Blank", "Blank"
+    ]
+  },
+  {
+    "strName" : "ItmTankStationT3VoucherLoose",
+    "strImg"  : "ItmTankStationT3Voucher",
+    "strImgNorm"  : "ItmPaper01n",
+    "strImgDamaged" : "",
+    "strDmgColor" : "DamageTintWheat",
+    "nDmgMode" : 0,
+    "fDmgCut" : 0.7,
+    "fDmgTrim" : -0.2,
+    "fDmgComplexity" : 1000,
+    "bLerp" : false,
+    "bSinew" : true,
+    "fZScale"  : 0.02,
+    "nCols"  : 1,
+    "aSocketAdds"    : [
+      "TILItemAdds"
+    ],
+    "aSocketForbids"    : [
+      "Blank", "Blank", "Blank",
+      "Blank", "TILItemForbids", "Blank",
+      "Blank", "Blank", "Blank"
+    ],
+    "aSocketReqs"    : [
+      "Blank", "Blank", "Blank",
+      "Blank", "Blank", "Blank",
+      "Blank", "Blank", "Blank"
+    ]
+  },
+  {
+    "strName" : "ItmTankStationT4VoucherLoose",
+    "strImg"  : "ItmTankStationT4Voucher",
+    "strImgNorm"  : "ItmPaper01n",
+    "strImgDamaged" : "",
+    "strDmgColor" : "DamageTintWheat",
+    "nDmgMode" : 0,
+    "fDmgCut" : 0.7,
+    "fDmgTrim" : -0.2,
+    "fDmgComplexity" : 1000,
+    "bLerp" : false,
+    "bSinew" : true,
+    "fZScale"  : 0.02,
+    "nCols"  : 1,
+    "aSocketAdds"    : [
+      "TILItemAdds"
+    ],
+    "aSocketForbids"    : [
+      "Blank", "Blank", "Blank",
+      "Blank", "TILItemForbids", "Blank",
+      "Blank", "Blank", "Blank"
+    ],
+    "aSocketReqs"    : [
+      "Blank", "Blank", "Blank",
+      "Blank", "Blank", "Blank",
+      "Blank", "Blank", "Blank"
+    ]
   }
 ]

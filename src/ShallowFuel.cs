@@ -68,7 +68,6 @@ internal static class ShallowFuel
 
     private static IEnumerable<ResourceDefinition> ReconciliationResources()
     {
-        yield return ResourceCatalog.O2; // legacy v0.1 ledger
         foreach (ResourceDefinition resource in ResourceCatalog.ShallowResources)
         {
             yield return resource;

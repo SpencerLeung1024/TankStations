@@ -3,7 +3,7 @@
     "strName": "ItmTankStationT1",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX1\" Tank Station Mk I",
-    "strDesc": "Originally a project to combine an N2 canister and an RCS intake in-house to avoid subcontracting Kang, legal battles forced the GX1 to be redesigned into a compact transfer pump that empties salvaged gas canisters into the ship's own tanks. Open its hopper and insert a can, wire the unit to ship power, and set the panel to AUTO or ON: the can's contents are pumped into your installed tanks and any cans feeding your RCS intakes, stopping just short of maximum safe pressure. With DUMP MODE on (right-click the unit), a loaded can keeps draining even when your tanks are full, venting the excess.",
+    "strDesc": "Originally a project to combine an N2 canister and an RCS intake in-house to avoid subcontracting Kang, legal battles forced the GX1 to be redesigned into a gas mover. It only holds one can and the flow rate isn't great, but for a beginner salvager wanting to reduce fuel costs it's good enough and cheap enough. Automatically stops when your ship's tanks are at maximum pressure. In AUTO it idles at low power when there's nothing to pump. TURBO and SLOW modes fine-tune the pumping rate. REVERSE draws from your ship's tanks to replenish whatever's in the inventory. DUMP drains sources even if all destinations are full. FILTER draws from the room air, vacuuming it out and putting it into tanks.",
     "strItemDef": "ItmTankStationT1",
     "strType": "Item",
     "aInteractions": [
@@ -66,7 +66,7 @@
     "strName": "ItmTankStationT1Loose",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX1\" Tank Station Mk I (Loose)",
-    "strDesc": "A compact transfer pump that empties salvaged gas cans into the ship's own tanks, uninstalled. Install it on a clear patch of floor and run a conduit to any tile touching it.",
+    "strDesc": "A loose Tank Station Mk I.",
     "strItemDef": "ItmTankStationT1Loose",
     "strType": "Item",
     "aInteractions": [
@@ -105,7 +105,7 @@
     "strName": "ItmTankStationT1Dmg",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX1\" Tank Station Mk I (Damaged)",
-    "strDesc": "A compact transfer pump that empties salvaged gas cans into the ship's own tanks, damaged and inoperable. Repair it to restore function.",
+    "strDesc": "A damaged Tank Station Mk I.",
     "strItemDef": "ItmTankStationT1Dmg",
     "strType": "Item",
     "aInteractions": [
@@ -146,7 +146,7 @@
     "strName": "ItmTankStationT1DmgLoose",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX1\" Tank Station Mk I (Damaged, Loose)",
-    "strDesc": "A compact transfer pump that empties salvaged gas cans into the ship's own tanks, uninstalled and damaged. Repair it, then install it on a clear patch of floor.",
+    "strDesc": "A damaged loose Tank Station Mk I.",
     "strItemDef": "ItmTankStationT1DmgLoose",
     "strType": "Item",
     "aInteractions": [
@@ -187,7 +187,7 @@
     "strName": "ItmTankStationT2",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX9\" Tank Station Mk II",
-    "strDesc": "After the runaway success of the GX1, Ryokka introduced a full-size transfer station that quickly empties salvaged tanks into the ship's own stores. Its bay takes up to nine gas canisters, or a single large He3 or D2O tank, allowing you to transfer fusion fuels. Wire the unit to ship power and set the panel to AUTO or ON; it pumps until your installed tanks and RCS-intake cans are just short of maximum safe pressure. With DUMP MODE on (right-click the unit), loaded tanks keep draining even when your stores are full, venting the excess.",
+    "strDesc": "After the runaway success of the GX1, Ryokka introduced a purpose built gas and liquid mover with better rated motors. The GX9 has an inventory that holds up to nine gas canisters, or a single large He3 or D2O tank, allowing you to transfer fusion fuels. Automatically stops when your ship's tanks are at maximum pressure. In AUTO it idles at low power when there's nothing to pump. TURBO and SLOW modes fine-tune the pumping rate. REVERSE draws from your ship's tanks to replenish whatever's in the inventory. DUMP drains sources even if all destinations are full. FILTER draws from the room air, vacuuming it out and putting it into tanks.",
     "strItemDef": "ItmTankStationT2",
     "strType": "Item",
     "aInteractions": [
@@ -251,7 +251,7 @@
     "strName": "ItmTankStationT2Loose",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX9\" Tank Station Mk II (Loose)",
-    "strDesc": "A full-size transfer station that quickly empties salvaged tanks into the ship's own stores, uninstalled. Install it on a clear 3x3 patch of floor and run a conduit to any tile touching it.",
+    "strDesc": "A loose Tank Station Mk II.",
     "strItemDef": "ItmTankStationT2Loose",
     "strType": "Item",
     "aInteractions": [
@@ -291,7 +291,7 @@
     "strName": "ItmTankStationT2Dmg",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX9\" Tank Station Mk II (Damaged)",
-    "strDesc": "A full-size transfer station that quickly empties salvaged tanks into the ship's own stores, damaged and inoperable. Repair it to restore function.",
+    "strDesc": "A damaged Tank Station Mk II.",
     "strItemDef": "ItmTankStationT2Dmg",
     "strType": "Item",
     "aInteractions": [
@@ -333,7 +333,7 @@
     "strName": "ItmTankStationT2DmgLoose",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX9\" Tank Station Mk II (Damaged, Loose)",
-    "strDesc": "A full-size transfer station that quickly empties salvaged tanks into the ship's own stores, uninstalled and damaged. Repair it, then install it on a clear 3x3 patch of floor.",
+    "strDesc": "A damaged loose Tank Station Mk II.",
     "strItemDef": "ItmTankStationT2DmgLoose",
     "strType": "Item",
     "aInteractions": [
@@ -375,7 +375,7 @@
     "strName": "ItmTankStationT3",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX9+\" Tank Station Mk III",
-    "strDesc": "A long-range transfer station, standard fit on hauler tugs for a reason: in addition to its internal bay, it reaches across a docking clamp and empties tanks aboard a docked ship into your own stores. Hauler crews use it to strip derelicts without ever stepping aboard. Wire it to ship power and set the panel to AUTO or ON. With DUMP MODE on (right-click the unit), sources keep draining even when your tanks are full, venting the excess.",
+    "strDesc": "After getting tired of moving cans back and forth to replenish stranded ships, workers of OKLG hauler tugs asked for the ability to transfer fuel directly over docking ports. The hard work of Ryokka engineers was successful and the GX9+ satisfied their requirements, becoming an integral part of hauler equipment. Automatically stops when the destination's tanks are at maximum pressure. In AUTO it idles at low power when there's nothing to pump. TURBO and SLOW modes fine-tune the pumping rate. REVERSE draws from your ship's tanks to replenish whatever's in the inventory or on docked ships. DUMP drains sources even if all destinations are full. FILTER draws from the room air, vacuuming it out and putting it into tanks.",
     "strItemDef": "ItmTankStationT3",
     "strType": "Item",
     "aInteractions": [
@@ -439,7 +439,7 @@
     "strName": "ItmTankStationT3Loose",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX9+\" Tank Station Mk III (Loose)",
-    "strDesc": "A long-range transfer station that can also empty tanks aboard a docked ship, uninstalled. Install it on a clear 3x3 patch of floor and run a conduit to any tile touching it.",
+    "strDesc": "A loose Tank Station Mk III.",
     "strItemDef": "ItmTankStationT3Loose",
     "strType": "Item",
     "aInteractions": [
@@ -479,8 +479,7 @@
     "strName": "ItmTankStationT3Dmg",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX9+\" Tank Station Mk III (Damaged)",
-    "strDesc": "A long-range transfer station that can also empty tanks aboard a docked ship, damaged and inoperable. Repair it to restore function.",
-    "strItemDef": "ItmTankStationT3Dmg",
+    "strDesc": "A damaged Tank Station Mk III.",
     "strType": "Item",
     "aInteractions": [
       "ACTPryOpen"
@@ -521,7 +520,7 @@
     "strName": "ItmTankStationT3DmgLoose",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Ryokka \"GX9+\" Tank Station Mk III (Damaged, Loose)",
-    "strDesc": "A long-range transfer station that can also empty tanks aboard a docked ship, uninstalled and damaged. Repair it, then install it on a clear 3x3 patch of floor.",
+    "strDesc": "A damaged loose Tank Station Mk III.",
     "strItemDef": "ItmTankStationT3DmgLoose",
     "strType": "Item",
     "aInteractions": [
@@ -563,7 +562,7 @@
     "strName": "ItmTankStationT4",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Corsair \"Vampire\" Tank Station Mk IV",
-    "strDesc": "Some say this is the product of a stolen Ryokka tank station and Belt Pirate ingenuity. Others say it works on witchcraft. On top of everything the Mk III does, the Mk IV establishes a connection with any selected ship and siphons its reserves across open space. It has a short range and is best used on targets that can't fight back. However, it can be used at reduced effectiveness outside the range of sensors or guns, an ability feared by all factions across Ceres. Wire it to ship power and set the panel to AUTO or ON. With DUMP MODE on (right-click the unit), sources keep draining even when your tanks are full, venting the excess. Useful if you want to leave your target stranded in the black. Select a planet to condense D2O and atmospheric gases, or empty space to collect He3 from the solar wind. Filter Mode on any mark draws gas from the room or exposed atmosphere.",
+    "strDesc": "Some say this is the product of a stolen Ryokka tank station and Belt Pirate ingenuity. Others say it works on witchcraft. On top of everything the Mk III does, the Mk IV establishes a channel across open space and can siphon fuel from selected ships, planets, or solar wind. It works best at short range on targets that can't fight back. However, it can operate at reduced effectiveness at longer ranges beyond sensors or guns. Many civilian and navy ships around Ceres have returned to the nav station after a break to find themselves out of fuel, drifting helplessly, and accepting demands from a pirate who was there all along. Automatically stops when the destination's tanks are at maximum pressure. In AUTO it idles at low power when there's nothing to pump. TURBO and SLOW modes fine-tune the pumping rate. REVERSE draws from your ship's tanks to replenish whatever's in the inventory or on docked ships. DUMP drains sources even if all destinations are full, useful for leaving a target stranded in the black. FILTER draws from the room air, vacuuming it out and putting it into tanks.",
     "strItemDef": "ItmTankStationT4",
     "strType": "Item",
     "aInteractions": [
@@ -626,7 +625,7 @@
     "strName": "ItmTankStationT4Loose",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Corsair \"Vampire\" Tank Station Mk IV (Loose)",
-    "strDesc": "Corsair-tech remote transfer station that can siphon a ship's reserves across open space, uninstalled. Install it on a clear 3x3 patch of floor and run a conduit to any tile touching it.",
+    "strDesc": "A loose Tank Station Mk IV.",
     "strItemDef": "ItmTankStationT4Loose",
     "strType": "Item",
     "aInteractions": [
@@ -665,7 +664,7 @@
     "strName": "ItmTankStationT4Dmg",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Corsair \"Vampire\" Tank Station Mk IV (Damaged)",
-    "strDesc": "Corsair-tech remote transfer station that can siphon a ship's reserves across open space, damaged and inoperable. Repair it to restore function.",
+    "strDesc": "A damaged Tank Station Mk IV.",
     "strItemDef": "ItmTankStationT4Dmg",
     "strType": "Item",
     "aInteractions": [
@@ -706,7 +705,7 @@
     "strName": "ItmTankStationT4DmgLoose",
     "strNameShort": "Tank Station",
     "strNameFriendly": "Corsair \"Vampire\" Tank Station Mk IV (Damaged, Loose)",
-    "strDesc": "Corsair-tech remote transfer station that can siphon a ship's reserves across open space, uninstalled and damaged. Repair it, then install it on a clear 3x3 patch of floor.",
+    "strDesc": "A damaged loose Tank Station Mk IV.",
     "strItemDef": "ItmTankStationT4DmgLoose",
     "strType": "Item",
     "aInteractions": [
@@ -745,12 +744,16 @@
   },
   {
     "strName": "ItmTankStationT2Voucher",
-    "strNameShort": "GX9 Voucher",
-    "strNameFriendly": "Ryokka GX9 Tank Station Mk II Voucher",
-    "strDesc": "A redeemable equipment voucher for one Ryokka GX9 Tank Station Mk II. Redeem it to place the uninstalled station directly in your drag slot.",
-    "strItemDef": "ItmPaper02Loose",
+    "strNameShort": "Tank Station Voucher",
+    "strNameFriendly": "Ryokka \"GX9\" Tank Station Mk II Voucher",
+    "strDesc": "Right click and REDEEM to get the actual 3x3 tank station.",
+    "strItemDef": "ItmTankStationT2VoucherLoose",
     "strType": "Item",
-    "aInteractions": [ "Inventory", "DropItem", "PickupItem", "TankStationRedeemT2" ],
+    "aInteractions": [
+      "TankStationRedeemT2",
+      "DropItem",
+      "PickupItem"
+    ],
     "aStartingConds": [
       "IsTankStationVoucher=1.0x1",
       "IsTankStationVoucherT2=1.0x1",
@@ -761,20 +764,26 @@
       "IsSolid=1.0x1",
       "StatBasePrice=1.0x30000.0",
       "StatMass=1.0x0.003",
-      "StatDamageMax=1.0x1",
-      "IsCategoryMedia=1.0x1"
+      "StatDamageMax=1.0x1"
     ],
-    "mapSlotEffects": [ "heldL", "HeldItmDefaultSoftL", "heldR", "HeldItmDefaultSoftR" ],
-    "strPortraitImg": "ItmPaper02"
+    "strPortraitImg": "ItmTankStationT2Voucher",
+    "mapSlotEffects" : [
+      "heldL","HeldItmDefaultSoftL",
+      "heldR","HeldItmDefaultSoftR"
+    ]
   },
   {
     "strName": "ItmTankStationT3Voucher",
-    "strNameShort": "GX9+ Voucher",
-    "strNameFriendly": "Ryokka GX9+ Tank Station Mk III Voucher",
-    "strDesc": "A redeemable equipment voucher for one Ryokka GX9+ Tank Station Mk III. Redeem it to place the uninstalled station directly in your drag slot.",
-    "strItemDef": "ItmPaper02Loose",
+    "strNameShort": "Tank Station Voucher",
+    "strNameFriendly": "Ryokka \"GX9+\" Tank Station Mk III Voucher",
+    "strDesc": "Right click and REDEEM to get the actual 3x3 tank station.",
+    "strItemDef": "ItmTankStationT3VoucherLoose",
     "strType": "Item",
-    "aInteractions": [ "Inventory", "DropItem", "PickupItem", "TankStationRedeemT3" ],
+    "aInteractions": [
+      "TankStationRedeemT3",
+      "DropItem",
+      "PickupItem"
+    ],
     "aStartingConds": [
       "IsTankStationVoucher=1.0x1",
       "IsTankStationVoucherT3=1.0x1",
@@ -785,20 +794,26 @@
       "IsSolid=1.0x1",
       "StatBasePrice=1.0x45000.0",
       "StatMass=1.0x0.003",
-      "StatDamageMax=1.0x1",
-      "IsCategoryMedia=1.0x1"
+      "StatDamageMax=1.0x1"
     ],
-    "mapSlotEffects": [ "heldL", "HeldItmDefaultSoftL", "heldR", "HeldItmDefaultSoftR" ],
-    "strPortraitImg": "ItmPaper02"
+    "strPortraitImg": "ItmTankStationT3Voucher",
+    "mapSlotEffects" : [
+      "heldL","HeldItmDefaultSoftL",
+      "heldR","HeldItmDefaultSoftR"
+    ]
   },
   {
     "strName": "ItmTankStationT4Voucher",
-    "strNameShort": "Vampire Voucher",
-    "strNameFriendly": "Corsair Vampire Tank Station Mk IV Voucher",
-    "strDesc": "A redeemable equipment voucher for one Corsair Vampire Tank Station Mk IV. Redeem it to place the uninstalled station directly in your drag slot.",
-    "strItemDef": "ItmPaper02Loose",
+    "strNameShort": "Tank Station Voucher",
+    "strNameFriendly": "Corsair \"Vampire\" Tank Station Mk IV Voucher",
+    "strDesc": "Right click and REDEEM to get the actual 3x3 tank station.",
+    "strItemDef": "ItmTankStationT4VoucherLoose",
     "strType": "Item",
-    "aInteractions": [ "Inventory", "DropItem", "PickupItem", "TankStationRedeemT4" ],
+    "aInteractions": [
+      "TankStationRedeemT4",
+      "DropItem",
+      "PickupItem"
+    ],
     "aStartingConds": [
       "IsTankStationVoucher=1.0x1",
       "IsTankStationVoucherT4=1.0x1",
@@ -809,10 +824,12 @@
       "IsSolid=1.0x1",
       "StatBasePrice=1.0x400000.0",
       "StatMass=1.0x0.003",
-      "StatDamageMax=1.0x1",
-      "IsCategoryMedia=1.0x1"
+      "StatDamageMax=1.0x1"
     ],
-    "mapSlotEffects": [ "heldL", "HeldItmDefaultSoftL", "heldR", "HeldItmDefaultSoftR" ],
-    "strPortraitImg": "ItmPaper02"
+    "strPortraitImg": "ItmTankStationT4Voucher",
+    "mapSlotEffects" : [
+      "heldL","HeldItmDefaultSoftL",
+      "heldR","HeldItmDefaultSoftR"
+    ]
   }
 ]

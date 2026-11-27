@@ -4,7 +4,7 @@ Read `docs/OSTRANAUTS.md` first, then `docs/ARCHITECTURE.md` and the relevant cu
 
 ## Boundaries
 
-- This repo is **source only** and must never be loaded as a mod. It deliberately lives outside game/workshop mod folders.
+- This repo is **source only** and must never be loaded as a mod. It is inside the `Ostranauts` folder so that I can tab between stock JSON data, decompiled C# code, and new TankStations material when I have VSCode open. The game only loads `Ostranauts/Ostranauts_Data`.
 - Game: `/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts`.
 - Deployed test payload: `/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/1022980/3781525653`.
 - v0.2 targets Ostranauts v1.1.0.0. Compile against installed DLLs and verify Harmony targets in a current decompilation.

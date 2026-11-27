@@ -30,22 +30,7 @@ internal static class Patch_Ship_InitShip
 
     private static readonly HashSet<string> _logged = new HashSet<string>();
 
-    private static readonly HashSet<string> HaulerTemplates = new HashSet<string>
-    {
-        "Light Tug", "MesaCargo", "IbexCargo", "Ostrich A8R", "Ostrich A4R"
-    };
-
-    private static readonly HashSet<string> PirateTemplates = new HashSet<string>
-    {
-        //"SalvagePodSmall", "SalvagePodEndurance", "SalvagePod", "Inspection Pod", "Coffin", "Whistler Hot-Rod", "Argute Rapid Courier", "Primigenial PY"
-        // Those are tiny racing craft used by *OKLG* pirates, not the gunboats used by *COHO* pirates
-        "Vector3 Pirate Refit", "Babak Refit", "Pequod Pirate Refit"
-    };
-
-    // TODO: Investigate if there is a way to tell if a ship was spawned by the "RandomNavyShipBeltPirates" rule
-    // Modded Ceres pirate ships won't be picked up by our hardcoded pirate templates
-    // Alternatively just ignore template checks altogether and only check the owner
-    // In the future we may limit T4 to only the big Babak Refit but for now any BeltPirates ship can get a T4
+    // v0.2: We no longer do ship template checks. As long as the owner matches either "*Hauler" or "BeltPirates" it has a chance of spawning the respective tank station.
 
     private static void Postfix(Ship __instance)
     {
@@ -81,20 +66,19 @@ internal static class Patch_Ship_InitShip
             }
             else
             {
-                string text = CrewSim.system?.GetShipOwner(strRegID);
-                string text2 = __instance.json?.strName;
+                string owner = CrewSim.system?.GetShipOwner(strRegID);
+                string template = __instance.json?.strName;
                 if (Plugin.VerboseLogging.Value)
                 {
-                    Plugin.Log.LogDebug($"[TankStations] InitShip: {strRegID} owner={text} template={text2}");
+                    Plugin.Log.LogDebug($"[TankStations] InitShip: {strRegID} owner={owner} template={template}");
                 }
-                if (!string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(text2))
+                if (!string.IsNullOrEmpty(owner))
                 {
-                    if (text.EndsWith("Hauler") && HaulerTemplates.Contains(text2))
+                    if (owner.EndsWith("Hauler"))
                     {
                         TrySpawn(__instance, strRegID, "|tankstationT3", Plugin.HaulerT3Chance.Value, "ItmTankStationT3Voucher", 1);
                     }
-                    //else if (text == "COHOPirates" && PirateTemplates.Contains(text2))
-                    else if (text == "BeltPirates" && PirateTemplates.Contains(text2))
+                    else if (owner == "BeltPirates")
                     {
                         TrySpawn(__instance, strRegID, "|tankstationT4", Plugin.PirateT4Chance.Value, "ItmTankStationT4Voucher", 1);
                     }
@@ -121,7 +105,7 @@ internal static class Patch_Ship_InitShip
         }
         foreach (CondOwner station in stations)
         {
-            // v0.2: installed appliances must not be pluckable through the inventory UI.
+            // -> v0.2: Fixes bug with installed tank stations where they could be picked up with the inventory UI open
             station?.SetCondAmount("IsHiddenInv", 1.0);
         }
     }

@@ -10,6 +10,9 @@ using UnityEngine;
 
 namespace TankStations;
 
+// Based on EddieSM's Orbit Markers mod
+// Permission granted by EddieSM, 2026-11-18
+
 [HarmonyPatch(typeof(GUIOrbitDraw), "DrawSystem")]
 internal static class Patch_DrawSystem_NavLabel
 {
@@ -67,11 +70,13 @@ internal static class NavLabel
                 return;
             }
             _label.text = text;
-            _label.alignment = TextAlignmentOptions.Left;
+            // Try to place to the right of the crosshair. Personal preference
             cx += 120.0;
-            float x = Mathf.Clamp((float)cx, 80f, drawPanel.rect.width - 80f);
-            float y = Mathf.Clamp((float)cy, 60f, drawPanel.rect.height - 60f);
-            _labelTransform.anchoredPosition = new Vector2(x - orbitDraw.vCanvasOffset.x, y - orbitDraw.vCanvasOffset.y);
+            _label.alignment = TextAlignmentOptions.Left;
+            // Clamp to within the panel
+            float cxclamped = Mathf.Clamp((float)cx, 80f, drawPanel.rect.width - 80f);
+            float cyclamped = Mathf.Clamp((float)cy, 60f, drawPanel.rect.height - 60f);
+            _labelTransform.anchoredPosition = new Vector2(cxclamped - orbitDraw.vCanvasOffset.x, cyclamped - orbitDraw.vCanvasOffset.y);
             SetActive(true);
         }
         catch (Exception ex)
@@ -151,7 +156,7 @@ internal static class NavLabel
         }
         if (ours.GetAllDockedShips().Contains(target))
         {
-            return "REMOTE SIPHON OFF - DOCKED (T3 TRANSFER APPLIES)";
+            return "SIPHON OFF - DOCKED SHIP";
         }
         if (TankStation.RemoteSiphonBlocked(target))
         {
