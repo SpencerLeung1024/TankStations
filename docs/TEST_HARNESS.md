@@ -24,7 +24,7 @@ Unity does have edit-mode and play-mode testing frameworks, but **neither is use
 | `tools/build.sh` | The current C# source compiles against installed game/BepInEx DLLs | Runtime behavior or unchanged semantics |
 | `tools/check_compat.sh` | An **existing** DLL's managed type/member signatures and static Harmony targets resolve against installed assemblies; includes a specific Ship's Water signature check | Runtime behavior, general reflection, changed method meaning, JSON semantics, or Unity behavior |
 | `tools/tests/` | 43 assertions about pure C# policy/math functions | Unity objects, scheduler wiring, actual resource conservation, or gameplay |
-| `tools/water_tests/` | 21 assertions about `ShipsWaterIntegration` using synthetic assemblies | Real Ship's Water capacity results, Unity/Mono behavior, or live tank transfers |
+| `tools/water_tests/` | 20 assertions about `ShipsWaterIntegration` using synthetic assemblies | Real Ship's Water capacity results, Unity/Mono behavior, or live tank transfers |
 | `docs/TESTING.md` | A manual playtesting matrix | Nothing automatically; a human must perform it |
 
 The Mono.Cecil compatibility tool was requested tooling. The two console harnesses were additional work and are optional.
@@ -117,12 +117,12 @@ This harness is more invasive than the pure checks and should be understood befo
 
 Returning 0 from `TankCapacity` in this harness means **use the normal `StatVolume * density` fallback**. It does not mean a real water tank has zero capacity in gameplay.
 
-### Coverage: 21 checks
+### Coverage: 20 checks
 
 | Case | Count | What is asserted |
 |---|---:|---|
-| No ShipsWater assembly | 3 | Fallback result, absence remains retryable, no invocation occurs |
-| Late-loaded valid assembly | 4 | Initial fallback, later discovery succeeds, discovery timing exists, invocation count/timing exists |
+| No ShipsWater assembly | 3 | Fallback result, one-time discovery completes without retrying, no invocation occurs |
+| Valid assembly | 3 | Discovery succeeds, discovery timing exists, invocation count/timing exists |
 | Duplicate assemblies | 2 | Integration disables/falls back and never invokes a method |
 | Missing `Balance` | 1 | Clean fallback with discovery marked complete |
 | Missing `TankCapacity` | 1 | Clean fallback and no invocation |
@@ -205,6 +205,6 @@ Use the historical commit to restore the console harnesses if they are ever want
 
 ## Bottom line
 
-The passing 43 + 21 assertions are narrow regression evidence for arithmetic and reflection failure handling. They are not automated Unity testing and were never a substitute for reading the code or playtesting Ostranauts.
+The passing 43 + 20 assertions are narrow regression evidence for arithmetic and reflection failure handling. They are not automated Unity testing and were never a substitute for reading the code or playtesting Ostranauts.
 
 The meaningful release checks are still the ones you described: matching signatures, careful code review, actual gameplay verification, log inspection, and not uploading a fix until you have personally tested it.

@@ -367,9 +367,7 @@ internal static class TankIO
 // user-configured capacities; without the mod, the ordinary StatVolume x density rule applies.
 internal static class ShipsWaterIntegration
 {
-    private static readonly TimeSpan AbsentRetryDelay = TimeSpan.FromSeconds(5.0);
     private static bool _discoveryComplete;
-    private static DateTime _retryDiscoveryAt;
     private static MethodInfo _capacity;
     private static bool _loggedFailure;
 
@@ -379,7 +377,7 @@ internal static class ShipsWaterIntegration
 
     internal static double TankCapacity(CondOwner tank)
     {
-        if (_capacity == null && !_discoveryComplete && DateTime.UtcNow >= _retryDiscoveryAt)
+        if (_capacity == null && !_discoveryComplete)
         {
             Discover();
         }
@@ -436,14 +434,13 @@ internal static class ShipsWaterIntegration
                     matches.Add(assembly);
                 }
             }
+            // BepInEx assemblies are already loaded before station ticks run. Absence is a
+            // normal soft-dependency outcome, not something to poll for during gameplay.
+            _discoveryComplete = true;
             if (matches.Count == 0)
             {
-                // Ship's Water may load after the first station tick. Absence is normal for a
-                // soft dependency, so retry cheaply without emitting a compatibility warning.
-                _retryDiscoveryAt = DateTime.UtcNow + AbsentRetryDelay;
                 return;
             }
-            _discoveryComplete = true;
             if (matches.Count != 1)
             {
                 Warn($"expected one ShipsWater assembly but found {matches.Count}; integration disabled");

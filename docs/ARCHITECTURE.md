@@ -25,7 +25,7 @@ Gas is measured in mols, liquid in kg. This class owns capability detection, sou
 
 `IsVessel01` marks a generic vessel; every other `IsVessel*` marker is dedicated. Dedicated roles override incidental traces. Generic gas destinations accept nothing, existing contents, or only CO/H2SO4/NH3/Smoke according to the configured policy. These policies never destroy gas and do not inspect item names.
 
-`ShipsWaterIntegration` is the narrow optional compatibility hook. Guarded reflection asks the loaded water mod for its configured tank capacity; absence, discovery/signature/invocation failure, or invalid results fall back to `StatVolume * density`. An absent assembly is retried, while a broken implementation is disabled until restart. Discovery and invocation timing feed opt-in profiling. No ShipsWater assembly reference exists.
+`ShipsWaterIntegration` is the narrow optional compatibility hook. Guarded reflection asks the loaded water mod for its configured tank capacity; absence, discovery/signature/invocation failure, or invalid results fall back to `StatVolume * density`. Discovery runs once; an absent assembly uses the fallback without polling, and a broken implementation is disabled until restart. Discovery and invocation timing feed opt-in profiling. No ShipsWater assembly reference exists.
 
 ### `TransferSources.cs` — source adapters
 

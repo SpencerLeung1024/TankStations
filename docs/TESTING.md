@@ -3,14 +3,14 @@
 ## Offline gate (run every change)
 
 ```bash
-tools/test.sh           # validator + Release build + 43 rule checks + 21 water fault checks
+tools/test.sh           # validator + Release build + 43 rule checks + 20 water fault checks
 tools/check_compat.sh   # Mono.Cecil check of the built DLL against installed assemblies
 tools/deploy.sh         # clean payload replacement + single-DLL/hash check
 ```
 
 `tools/validate.py` checks JSON syntax, current-game schemas, local references, exact voucher mode-switch wiring, and `IsHiddenInv`. `tools/decompile.sh` creates a new timestamped API snapshot after game or mod updates; inspect `manifest.tsv` and `failures.log` rather than reusing old line references.
 
-The pure-rule runner compiles the actual `src/TransferRules.cs` and checks generic-container acceptance, pressure/altitude scaling, inverse-square solar falloff, and configured daily yields. The water runner loads the actual plugin and injects synthetic `ShipsWater` assemblies to test absent/late/duplicate assemblies, missing/wrong/ambiguous methods, valid invocation, exceptions, and non-finite/nonpositive capacities. These are offline unit/fault checks, not substitutes for Unity runtime tests. See `tools/compat/README.md` for the Cecil checker's static-analysis limitations.
+The pure-rule runner compiles the actual `src/TransferRules.cs` and checks generic-container acceptance, pressure/altitude scaling, inverse-square solar falloff, and configured daily yields. The water runner loads the actual plugin and injects synthetic `ShipsWater` assemblies to test absent/duplicate assemblies, missing/wrong/ambiguous methods, valid invocation, exceptions, and non-finite/nonpositive capacities. These are offline unit/fault checks, not substitutes for Unity runtime tests. See `tools/compat/README.md` for the Cecil checker's static-analysis limitations.
 
 ## Runtime smoke test (full game restart after every deploy)
 

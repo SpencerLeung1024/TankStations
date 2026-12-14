@@ -57,7 +57,6 @@ long InvocationCount() => (long)GetProperty("InvocationCount")!;
 void Reset()
 {
     integration.GetField("_discoveryComplete", StaticPrivate)!.SetValue(null, false);
-    integration.GetField("_retryDiscoveryAt", StaticPrivate)!.SetValue(null, DateTime.MinValue);
     integration.GetField("_capacity", StaticPrivate)!.SetValue(null, null);
     integration.GetField("_loggedFailure", StaticPrivate)!.SetValue(null, true); // keep fault tests quiet
     integration.GetProperty("DiscoveryMilliseconds", StaticPrivate)!.SetValue(null, 0.0);
@@ -98,15 +97,12 @@ Assembly ValidAssembly(float value = 600.0f) => MakeAssembly(balance =>
 Reset();
 Discover();
 Check("no water assembly falls back to zero", Capacity() == 0.0);
-Check("absent assembly remains retryable", (bool)GetField("_discoveryComplete")! == false);
+Check("absent assembly completes one-time discovery", (bool)GetField("_discoveryComplete")!);
 Check("absent assembly performs no invocation", InvocationCount() == 0);
 
 Reset();
-Assembly late = ValidAssembly(75.0f);
-Discover();
-Check("late-load first absence falls back", Capacity() == 0.0);
-Discover(late);
-Check("late-loaded valid assembly is discovered", Math.Abs(Capacity() - 75.0) < 1e-6);
+Discover(ValidAssembly(75.0f));
+Check("valid assembly is discovered", Math.Abs(Capacity() - 75.0) < 1e-6);
 Check("valid discovery timing is recorded", (double)GetProperty("DiscoveryMilliseconds")! >= 0.0);
 Check("valid invocation timing/count are recorded", InvocationCount() == 1 && (double)GetProperty("TotalInvocationMilliseconds")! >= 0.0);
 
