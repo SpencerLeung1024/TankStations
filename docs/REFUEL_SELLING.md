@@ -4,8 +4,6 @@
 
 **Defer slider-left selling from Tank Stations v0.2.** Removing the lower clamp is trivial, but a correct transaction is not. The vanilla submit path has only two explicit negative-transfer branches, pays/credits before it verifies the transferred quantity, emits generic ledger/tutorial events, and interacts badly with Ship's Water. A production-safe version is a small transaction feature with cross-mod compatibility work, not a one-line Harmony patch.
 
-Keep the T2–T4 station-acquisition voucher flow mod-owned and separate from `GUIStationRefuel.OnSubmit`; those vouchers do not implement fuel selling. Revisit exact slider-left selling only as its own scoped task.
-
 ## Sources checked
 
 Current v1.1 snapshot:
@@ -173,7 +171,7 @@ At minimum, this is **two coordinated Harmony areas plus shared transfer/account
 
 A smaller “only O2 and life N2” scope avoids writing three fuel branches, but still requires selective UI control, mixed-gas corrections, transaction/ledger handling, tutorial decisions, and Ship's Water protection. It is not a safe quick patch either.
 
-A separate mod-owned sell interaction would avoid most of the shared-slider and `OnSubmit` ordering hazards and is the lower-maintenance alternative if it satisfies the gameplay requirement. The existing station-acquisition vouchers do not remove the need for this analysis if fuel liquidation is desired.
+A separate mod-owned sell interaction would avoid most of the shared-slider and `OnSubmit` ordering hazards and is the lower-maintenance alternative if it satisfies the gameplay requirement.
 
 ## 6. Required regression tests before reconsidering release
 
