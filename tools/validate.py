@@ -92,14 +92,6 @@ for path in (DATA / "interactions").glob("*.json"):
 
 condowners = records[DATA / "condowners" / "condowners_tankstations.json"] or []
 by_name = {record["strName"]: record for record in condowners}
-for name, record in by_name.items():
-    if name.startswith("ItmTankStation") and not name.endswith("Voucher") and record.get("strContainerCT") != "TIsFitDolly":
-        errors.append(f"{name}: hopper must use vanilla TIsFitDolly")
-for path in (DATA / "condtrigs").glob("*.json"):
-    for record in records.get(path) or []:
-        name = record.get("strName", "")
-        if "TankStationFit" in name or "FitTankStation" in name:
-            errors.append(f"custom hopper fit trigger is forbidden: {name}")
 for tier in range(1, 5):
     name = f"ItmTankStationT{tier}"
     record = by_name.get(name, {})

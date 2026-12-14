@@ -37,7 +37,7 @@
       "IsCategoryHVAC=1.0x1",
       "IsSignalable=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 1,
     "nContainerWidth": 1,
     "aUpdateCommands": [
@@ -90,7 +90,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 1,
     "nContainerWidth": 1,
     "aUpdateCommands": [
@@ -131,7 +131,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 1,
     "nContainerWidth": 1,
     "aUpdateCommands": [
@@ -172,7 +172,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 1,
     "nContainerWidth": 1,
     "aUpdateCommands": [
@@ -222,7 +222,7 @@
       "IsCategoryHVAC=1.0x1",
       "IsSignalable=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -276,7 +276,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -318,7 +318,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -360,7 +360,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -410,7 +410,7 @@
       "IsCategoryHVAC=1.0x1",
       "IsSignalable=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -464,7 +464,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -505,7 +505,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -547,7 +547,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -596,7 +596,7 @@
       "IsCategoryHVAC=1.0x1",
       "IsSignalable=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -649,7 +649,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -690,7 +690,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
@@ -731,7 +731,7 @@
       "IsMechanical=1.0x1",
       "IsCategoryHVAC=1.0x1"
     ],
-    "strContainerCT": "TIsFitDolly",
+    "strContainerCT": "TIsFitContainerAll",
     "nContainerHeight": 3,
     "nContainerWidth": 3,
     "aUpdateCommands": [
