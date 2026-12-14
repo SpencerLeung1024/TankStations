@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace TankStations;
 
@@ -12,13 +13,7 @@ namespace TankStations;
 
 internal static class KioskStock
 {
-    private static readonly string[] PoolNames = new string[4]//11]
-    {
-        "ItmOKLGSupplyKioskInv", "ItmSupplyKioskBCERInv", "ItmSupplyKioskBCRSInv", "ItmSupplyKioskInv", // K-Leg - Port Azikiwe, Calico City - Port Mojave, Ring Station - Zhonghuamen Terminal, and the fallback supply kiosk for generic stations
-        //"ItmOKLGFurnishingsKioskInv", "ItmFurnishingsKioskBCERInv", "ItmFurnishingsKioskBCRSInv", // I know Valtorra makes water and the safe pump available at sundries (furniture) but tank stations are kinda heavy industrial
-        //"ItmTraderSanDiegoKangInv", "ItmTraderSanDiegoTSDOInv", // I've made tank stations manufactured by Ryokka in flavor text so don't stock them at competitors
-        // "ItmTraderBCERKioskTSDOInv","ItmTraderBCRSKioskTSDOInv"
-    };
+    private static readonly Regex PoolPattern = new Regex("^Itm\\w*SupplyKiosk\\w*Inv$", RegexOptions.CultureInvariant);
 
     private static string[] OurEntries()
     {
@@ -50,12 +45,21 @@ internal static class KioskStock
             int num = 0;
             int num2 = 0;
             string[] ourEntries = OurEntries();
-            string[] poolNames = PoolNames;
+            string[] poolNames = DataHandler.dictLoot.Keys
+                .Where(name => name != null && PoolPattern.IsMatch(name))
+                .OrderBy(name => name, StringComparer.Ordinal)
+                .ToArray();
+            if (poolNames.Length == 0)
+            {
+                Plugin.Log.LogWarning("Kiosk stock: no supply-kiosk loot pools matched; Tank Stations will not be sold.");
+                return;
+            }
             foreach (string text in poolNames)
             {
-                if (!DataHandler.dictLoot.TryGetValue(text, out var value) || value == null)
+                Loot value = DataHandler.dictLoot[text];
+                if (value == null)
                 {
-                    Plugin.Log.LogWarning("Kiosk stock: loot pool '" + text + "' missing after data load; skipping it.");
+                    Plugin.Log.LogWarning("Kiosk stock: loot pool '" + text + "' is null; skipping it.");
                     continue;
                 }
                 string[] array = value.aLoots ?? new string[0];
@@ -72,7 +76,11 @@ internal static class KioskStock
                     Plugin.Log.LogInfo($"Kiosk stock: {text} +{array2.Length}/{ourEntries.Length} (pool now {value.aLoots.Length}).");
                 }
             }
-            Plugin.Log.LogInfo($"Kiosk stock: stocked {num}/{PoolNames.Length} pool(s), {num2} entrie(s) added.");
+            Plugin.Log.LogInfo($"Kiosk stock: stocked {num}/{poolNames.Length} pool(s), {num2} entries added.");
+            if (Plugin.VerboseLogging.Value)
+            {
+                Plugin.Log.LogInfo("Kiosk stock: pools matched: " + string.Join(", ", poolNames));
+            }
         }
         catch (Exception ex)
         {

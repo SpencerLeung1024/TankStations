@@ -9,10 +9,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
-GAME = Path(os.environ.get(
-    "OSTRANAUTS_DIR",
-    r"/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts",
-))
+DEFAULT_GAME = (r"C:\Program Files (x86)\Steam\steamapps\common\Ostranauts" if os.name == "nt"
+                else r"/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts")
+GAME = Path(os.environ.get("OSTRANAUTS_DIR", DEFAULT_GAME))
 BASE = GAME / "Ostranauts_Data" / "StreamingAssets" / "data"
 errors: list[str] = []
 
@@ -87,8 +86,9 @@ for path in (DATA / "interactions").glob("*.json"):
         for key in ("CTTestUs", "CTTestThem"):
             if record.get(key) and record[key] not in condtriggers:
                 errors.append(f"{path.name} {record['strName']}: missing {key} {record[key]}")
-        if record.get("LootCondsThem") and record["LootCondsThem"] not in loots:
-            errors.append(f"{path.name} {record['strName']}: missing loot {record['LootCondsThem']}")
+        for key in ("LootCondsThem", "objLootModeSwitch", "objLootModeSwitchThem"):
+            if record.get(key) and record[key] not in loots:
+                errors.append(f"{path.name} {record['strName']}: missing loot {record[key]}")
 
 condowners = records[DATA / "condowners" / "condowners_tankstations.json"] or []
 by_name = {record["strName"]: record for record in condowners}
@@ -97,6 +97,10 @@ for tier in range(1, 5):
     record = by_name.get(name, {})
     if "IsHiddenInv=1.0x1" not in record.get("aStartingConds", []):
         errors.append(f"{name}: constructed station is missing IsHiddenInv")
+interaction_records = records[DATA / "interactions" / "interactions_tankstations.json"] or []
+interactions_by_name = {record["strName"]: record for record in interaction_records}
+loot_records = records[DATA / "loot" / "loot_tankstations.json"] or []
+loot_by_name = {record["strName"]: record for record in loot_records}
 for tier in range(2, 5):
     name = f"ItmTankStationT{tier}Voucher"
     record = by_name.get(name)
@@ -104,6 +108,13 @@ for tier in range(2, 5):
         errors.append(f"missing {name}")
     elif f"TankStationRedeemT{tier}" not in record.get("aInteractions", []):
         errors.append(f"{name}: missing redemption interaction")
+    redemption = interactions_by_name.get(f"TankStationRedeemT{tier}", {})
+    target = f"ItmTankStationT{tier}Loose"
+    if redemption.get("objLootModeSwitchThem") != target:
+        errors.append(f"{redemption.get('strName', f'TankStationRedeemT{tier}')}: objLootModeSwitchThem must be {target}")
+    target_loot = loot_by_name.get(target, {})
+    if target_loot.get("strType") != "item" or target_loot.get("aCOs") != [f"{target}=1.0x1"]:
+        errors.append(f"{target}: redemption loot must produce exactly one matching loose station")
 
 if errors:
     print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)

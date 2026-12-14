@@ -39,9 +39,15 @@ internal static class NavLabel
     private static CanvasGroup _canvasGroup;
     private static Transform _labelPrefab;
     private static bool _loggedFailure;
+    private static bool _disabled;
 
     internal static void Draw(GUIOrbitDraw orbitDraw, RectTransform drawPanel, GameObject orbitPanel)
     {
+        if (_disabled)
+        {
+            SetActive(false);
+            return;
+        }
         try
         {
             Ship ship = orbitDraw?.COSelf?.ship;
@@ -81,11 +87,12 @@ internal static class NavLabel
         }
         catch (Exception ex)
         {
+            _disabled = true;
             SetActive(false);
             if (!_loggedFailure)
             {
                 _loggedFailure = true;
-                Plugin.Log.LogError("[TankStations] Nav label draw failed. Further errors will be suppressed.\n" + ex);
+                Plugin.Log.LogError("[TankStations] Nav label draw failed and is disabled until restart; core transfer continues.\n" + ex);
             }
         }
     }
@@ -113,29 +120,44 @@ internal static class NavLabel
             {
                 return "SCOOP DISABLED IN CONFIG";
             }
-            double distanceAU = ours.objSS.GetDistance(poi.bodyOrbit.dXReal, poi.bodyOrbit.dYReal);
+            BodyOrbit body = CrewSim.system?.GetBO(poi.bodyOrbit.strName) ?? poi.bodyOrbit;
+            body.UpdateTime(StarSystem.fEpoch);
+            ours.objSS.UpdateTime(StarSystem.fEpoch);
+            double distanceAU = ours.objSS.GetDistance(body.dXReal, body.dYReal);
             double distanceKm = distanceAU * CrewSim.KM_PER_AU;
-            double altitude = Math.Max(0.0, distanceKm - poi.bodyOrbit.fRadiusKM);
-            JsonAtmosphere atmosphere = poi.bodyOrbit.GetAtmosphereAtDistance(distanceAU);
-            StringBuilder text = new StringBuilder("PLANET SCOOP - ").Append(poi.bodyOrbit.strName);
-            text.Append('\n').Append(Fmt(altitude)).Append(" km altitude  ").Append(Fmt(atmosphere.GetTotalKPA())).Append(" kPa");
+            double altitude = Math.Max(0.0, distanceKm - body.fRadiusKM);
+            JsonAtmosphere ground = body.GetAtmosphereAtDistance(body.fRadius);
+            double groundKpa = ground.GetTotalKPA();
+            StringBuilder text = new StringBuilder("PLANET SCOOP - ").Append(body.strName);
+            text.Append('\n').Append(Fmt(altitude)).Append(" km altitude  ").Append(Fmt(groundKpa)).Append(" kPa at ground");
             if (altitude > Plugin.T4MaxRangeKm.Value)
             {
                 text.Append("\nOUT OF RANGE");
             }
-            else if (atmosphere.GetTotalKPA() <= BodyOrbit.AtmoKPaThreshold)
+            else if (groundKpa <= BodyOrbit.AtmoKPaThreshold)
             {
                 text.Append("\nNO SCOOPABLE ATMOSPHERE");
             }
-            else
-            {
-                text.Append("\nD2O-rich condensate + atmospheric gases");
-            }
+            AppendScoopRates(text, TankStation.PlanetTelemetryKey(ours, body));
             return text.ToString();
         }
         if (poi.stellarObj == null)
         {
-            return Plugin.EnableFuelScoop.Value ? "SOLAR WIND SCOOP\nHe3-rich collector active when powered" : "SCOOP DISABLED IN CONFIG";
+            if (!Plugin.EnableFuelScoop.Value)
+            {
+                return "SCOOP DISABLED IN CONFIG";
+            }
+            StringBuilder text = new StringBuilder("SOLAR WIND SCOOP");
+            if (TankStation.TrySolarFalloff(ours, out double distanceAU, out _))
+            {
+                text.Append('\n').Append(Fmt(distanceAU)).Append(" AU from Sol; inverse-square yield");
+                AppendScoopRates(text, TankStation.SolarTelemetryKey(ours));
+            }
+            else
+            {
+                text.Append("\nSOL POSITION UNAVAILABLE");
+            }
+            return text.ToString();
         }
         return null;
     }
@@ -163,6 +185,7 @@ internal static class NavLabel
             return "SIPHON OFF - UNVISITED DERELICT\n(DISABLED IN CONFIG)";
         }
         double distance = ours.objSS.GetRangeTo(target.objSS) * CrewSim.KM_PER_AU;
+        string telemetryKey = TankStation.ShipTelemetryKey(ours, target);
         StringBuilder text = new StringBuilder();
         if (distance > Plugin.T4MaxRangeKm.Value)
         {
@@ -170,48 +193,27 @@ internal static class NavLabel
         }
         else
         {
-            text.Append("SIPHON ").Append(Fmt(TankStation.EffectiveLPerSec)).Append(" L/s - ").Append(Fmt(distance)).Append(" km");
+            text.Append("SIPHON ").Append(Fmt(TankStation.EffectiveLPerSec(telemetryKey))).Append(" L/s - ").Append(Fmt(distance)).Append(" km");
         }
 
-        bool current = TankStation.RemoteTargetRegID == target.strRegID;
         bool any = false;
-        if (target.LoadState < Ship.Loaded.Edit)
+        ShallowFuel.TemplateInv inventory = target.LoadState < Ship.Loaded.Edit ? ShallowFuel.GetInventory(target) : null;
+        foreach (ResourceDefinition resource in ResourceCatalog.ShallowResources)
         {
-            ShallowFuel.TemplateInv inventory = ShallowFuel.GetInventory(target);
-            foreach (ResourceDefinition resource in ResourceCatalog.ShallowResources)
+            double rate = TankStation.TransferKgPerSec(telemetryKey, resource);
+            if (!resource.Available || rate <= 0.0)
             {
-                if (!resource.Available)
-                {
-                    continue;
-                }
-                double kg = ShallowFuel.AvailableKg(target, inventory, resource);
-                double rate = current ? TankStation.RemoteKgPerSec(resource) : 0.0;
-                if (kg > 0.1 || rate > 0.001)
-                {
-                    any = true;
-                    AppendResource(text, resource, kg, rate);
-                }
+                continue;
             }
-        }
-        else
-        {
-            foreach (ResourceDefinition resource in ResourceCatalog.ShallowResources)
-            {
-                if (!resource.Available)
-                {
-                    continue;
-                }
-                double kg = LoadedKg(target, resource);
-                if (kg > 0.1)
-                {
-                    any = true;
-                    AppendResource(text, resource, kg, current ? TankStation.RemoteKgPerSec(resource) : 0.0);
-                }
-            }
+            double kg = target.LoadState < Ship.Loaded.Edit
+                ? ShallowFuel.AvailableKg(target, inventory, resource)
+                : LoadedKg(target, resource);
+            any = true;
+            AppendResource(text, resource, kg, rate);
         }
         if (!any)
         {
-            text.Append("\nTARGET DRY");
+            text.Append("\nNO ACTIVE TRANSFER");
         }
         return text.ToString();
     }
@@ -221,14 +223,20 @@ internal static class NavLabel
         HashSet<CondOwner> tanks = new HashSet<CondOwner>();
         if (resource == ResourceCatalog.N2)
         {
-            tanks.UnionWith(target.GetRCSCans());
+            foreach (CondOwner can in target.GetRCSCans())
+            {
+                if (can != null && !can.bDestroyed && can.ship == target)
+                {
+                    tanks.Add(can);
+                }
+            }
         }
         List<CondOwner> all = target.GetICOs1(null, bSubObjects: true, bAllowDocked: false, bAllowLocked: true);
         if (all != null)
         {
             foreach (CondOwner co in all)
             {
-                if (co != null && co.HasCond("IsInstalled"))
+                if (co != null && co.ship == target && co.HasCond("IsInstalled"))
                 {
                     tanks.Add(co);
                 }
@@ -245,12 +253,24 @@ internal static class NavLabel
         return kg;
     }
 
+    private static void AppendScoopRates(StringBuilder text, string telemetryKey)
+    {
+        foreach (ResourceDefinition resource in ResourceCatalog.All)
+        {
+            double rate = TankStation.TransferKgPerSec(telemetryKey, resource);
+            if (resource.Available && rate > 0.0)
+            {
+                AppendResource(text, resource, double.PositiveInfinity, rate);
+            }
+        }
+    }
+
     private static void AppendResource(StringBuilder text, ResourceDefinition resource, double kg, double rate)
     {
         text.Append('\n').Append(resource.DisplayName).Append(' ').Append(Fmt(kg)).Append(" kg");
-        if (rate > 0.001)
+        if (rate > 0.0)
         {
-            text.Append("  -").Append(Fmt(rate)).Append(" kg/s");
+            text.Append(" -").Append(Fmt(rate)).Append(" kg/s");
         }
     }
 
@@ -278,6 +298,10 @@ internal static class NavLabel
 
     private static string Fmt(double value)
     {
+        if (double.IsPositiveInfinity(value)) return "inf";
+        if (double.IsNegativeInfinity(value)) return "-inf";
+        double magnitude = Math.Abs(value);
+        if (magnitude > 0.0 && magnitude < 0.01) return value.ToString("0.##e+0", CultureInfo.InvariantCulture);
         if (value >= 1000.0) return value.ToString("#,##0", CultureInfo.InvariantCulture);
         if (value >= 10.0) return value.ToString("0.#", CultureInfo.InvariantCulture);
         return value.ToString("0.##", CultureInfo.InvariantCulture);

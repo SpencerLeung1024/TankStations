@@ -4,7 +4,8 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <GameRoot Condition="'$(GameRoot)' == ''">/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and '$(OS)' == 'Windows_NT'">C:\Program Files (x86)\Steam\steamapps\common\Ostranauts</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and '$(OS)' != 'Windows_NT'">/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts</GameRoot>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp"><HintPath>$(GameRoot)/Ostranauts_Data/Managed/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>

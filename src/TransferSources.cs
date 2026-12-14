@@ -9,6 +9,7 @@ internal interface ITransferSource
     Ship RemoteTarget { get; }
     string DebugName { get; }
     double Available(ResourceDefinition resource);
+    double Desired(ResourceDefinition resource, double sweptLiters);
     double Take(ResourceDefinition resource, double sweptLiters, double cap);
 }
 
@@ -16,20 +17,23 @@ internal sealed class CoTransferSource : ITransferSource
 {
     private readonly Ship _remoteTarget;
 
-    internal CoTransferSource(CondOwner co, bool remoteShipOnly = false, Ship remoteTarget = null, double flowFactor = 1.0)
+    internal CoTransferSource(CondOwner co, bool remoteShipOnly = false, Ship remoteTarget = null, double flowFactor = 1.0, bool docked = false)
     {
         Co = co;
         RemoteShipOnly = remoteShipOnly;
         _remoteTarget = remoteTarget;
         FlowFactor = flowFactor;
+        Docked = docked;
     }
 
     internal CondOwner Co { get; }
     public double FlowFactor { get; }
     public bool RemoteShipOnly { get; }
     public Ship RemoteTarget => _remoteTarget;
+    public bool Docked { get; }
     public string DebugName => Co?.strID ?? "missing CO";
     public double Available(ResourceDefinition resource) => TankIO.Drainable(Co, resource);
+    public double Desired(ResourceDefinition resource, double sweptLiters) => TankIO.Desired(Co, resource, sweptLiters);
     public double Take(ResourceDefinition resource, double sweptLiters, double cap) => TankIO.Take(Co, resource, sweptLiters, cap);
 }
 
@@ -54,9 +58,9 @@ internal sealed class ShallowTransferSource : ITransferSource
         return resource.RemoteShip ? ShallowFuel.AvailableKg(Target, Inventory, resource) : 0.0;
     }
 
-    public double Take(ResourceDefinition resource, double sweptLiters, double cap)
+    public double Desired(ResourceDefinition resource, double sweptLiters)
     {
-        if (!resource.RemoteShip || cap <= TankIO.Epsilon)
+        if (!resource.RemoteShip)
         {
             return 0.0;
         }
@@ -69,7 +73,26 @@ internal sealed class ShallowTransferSource : ITransferSource
                 return 0.0;
             }
             double availableMols = ShallowFuel.AvailableKg(Target, Inventory, resource) / molarMass;
-            double desired = sweptLiters / 1000.0 * availableMols / virtualVolume;
+            return sweptLiters / 1000.0 * availableMols / virtualVolume;
+        }
+        return sweptLiters / 1000.0 * resource.Density;
+    }
+
+    public double Take(ResourceDefinition resource, double sweptLiters, double cap)
+    {
+        if (!resource.RemoteShip || cap <= TankIO.Epsilon)
+        {
+            return 0.0;
+        }
+        double desired = Desired(resource, sweptLiters);
+        if (resource.IsGas)
+        {
+            double molarMass = resource.MolarMass;
+            if (molarMass <= 0.0)
+            {
+                return 0.0;
+            }
+            double availableMols = ShallowFuel.AvailableKg(Target, Inventory, resource) / molarMass;
             double mols = Math.Min(Math.Min(desired, availableMols - TankIO.GasFloorMols), cap);
             if (mols <= TankIO.Epsilon)
             {
@@ -77,7 +100,7 @@ internal sealed class ShallowTransferSource : ITransferSource
             }
             return ShallowFuel.RemoveKg(Target, Inventory, resource, mols * molarMass) / molarMass;
         }
-        double kg = Math.Min(Math.Min(sweptLiters / 1000.0 * resource.Density, ShallowFuel.AvailableKg(Target, Inventory, resource)), cap);
+        double kg = Math.Min(Math.Min(desired, ShallowFuel.AvailableKg(Target, Inventory, resource)), cap);
         return kg > TankIO.Epsilon ? ShallowFuel.RemoveKg(Target, Inventory, resource, kg) : 0.0;
     }
 }
@@ -107,33 +130,49 @@ internal sealed class ScoopTransferSource : ITransferSource
 
     public double Available(ResourceDefinition resource)
     {
-        if (Kind == ScoopKind.SolarWind)
+        return Kind == ScoopKind.Planet && resource.IsGas && resource.AtmosphereKpa(_atmosphere) > 0.0
+            ? double.PositiveInfinity
+            : 0.0;
+    }
+
+    public double Desired(ResourceDefinition resource, double sweptLiters)
+    {
+        if (!resource.IsGas || !Available(resource).Equals(double.PositiveInfinity))
         {
-            return resource == ResourceCatalog.He3 ? double.PositiveInfinity : 0.0;
+            return 0.0;
         }
-        if (resource == ResourceCatalog.D2O)
-        {
-            return _atmosphere != null && _atmosphere.GetTotalKPA() > BodyOrbit.AtmoKPaThreshold ? double.PositiveInfinity : 0.0;
-        }
-        return resource.IsGas && resource.AtmosphereKpa(_atmosphere) > 0.0 ? double.PositiveInfinity : 0.0;
+        double temp = _atmosphere.fTemp > 0f ? _atmosphere.fTemp : TankIO.DefaultTemp;
+        return sweptLiters / 1000.0 * resource.AtmosphereKpa(_atmosphere) / (TankIO.R * temp);
     }
 
     public double Take(ResourceDefinition resource, double sweptLiters, double cap)
     {
-        if (cap <= TankIO.Epsilon || !Available(resource).Equals(double.PositiveInfinity))
+        if (cap <= TankIO.Epsilon)
+        {
+            return 0.0;
+        }
+        return Math.Min(Desired(resource, sweptLiters), cap);
+    }
+
+    // Condensed-fuel yields are independent bonuses in kg/s. FlowFactor is altitude
+    // falloff for planets and inverse-square solar-distance falloff for solar wind.
+    public double BonusKgPerSec(ResourceDefinition resource)
+    {
+        if (resource != ResourceCatalog.He3 && resource != ResourceCatalog.D2O)
         {
             return 0.0;
         }
         if (Kind == ScoopKind.SolarWind)
         {
-            return Math.Min(sweptLiters / 1000.0 * resource.Density * Plugin.SolarHe3Share.Value * Plugin.SolarScoopMultiplier.Value, cap);
+            double configured = resource == ResourceCatalog.He3 ? Plugin.SolarHe3KgPerSec.Value : Plugin.SolarD2OKgPerSec.Value;
+            return Math.Max(0.0, configured * FlowFactor);
         }
-        if (resource == ResourceCatalog.D2O)
+        double pressure = _atmosphere?.GetTotalKPA() ?? 0.0;
+        if (pressure <= BodyOrbit.AtmoKPaThreshold)
         {
-            return Math.Min(sweptLiters / 1000.0 * resource.Density * Plugin.PlanetD2OShare.Value * Plugin.PlanetScoopMultiplier.Value, cap);
+            return 0.0;
         }
-        double temp = _atmosphere.fTemp > 0f ? _atmosphere.fTemp : TankIO.DefaultTemp;
-        double mols = sweptLiters / 1000.0 * resource.AtmosphereKpa(_atmosphere) / (TankIO.R * temp) * Plugin.PlanetScoopMultiplier.Value;
-        return Math.Min(mols, cap);
+        double baseRate = resource == ResourceCatalog.He3 ? Plugin.PlanetHe3KgPerSec.Value : Plugin.PlanetD2OKgPerSec.Value;
+        return TransferRules.PlanetBonusRate(baseRate, pressure, FlowFactor);
     }
 }

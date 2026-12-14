@@ -1,6 +1,6 @@
 # Ostranauts v1.1 orientation for Tank Stations v0.2
 
-This is the fresh-session map for the v0.2 rework. It describes the installed **v1.1.0.0** API, not the retired v0.1 `DESIGN.md` (available only in git history). Read this file first, then the current source and the specific decompiled types before changing anything.
+This is the fresh-session map for the v0.2 rework. It describes the installed **v1.1.0.8** API, not the retired v0.1 `DESIGN.md` (available only in git history). Read this file first, then the current source and the specific decompiled types before changing anything.
 
 ## 1. Source of truth
 
@@ -8,9 +8,9 @@ Path aliases used below:
 
 | Alias | Absolute path |
 |---|---|
-| `REPO` | `/mnt/c/Users/spenc/Desktop/OstranautsDrydock/TankStations` |
+| `REPO` | `/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts/TankStations` |
 | `GAME` | `/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts` |
-| `SNAP` | `REPO/reference/decompiled/20261118T023526Z` |
+| `SNAP` | `REPO/reference/decompiled/20261214T052455Z` |
 | `ASM` | `SNAP/game/Assembly-CSharp` |
 | `DATA` | `GAME/Ostranauts_Data/StreamingAssets/data` |
 | `WATER` | `SNAP/workshop/3757331189/BepInEx_plugins_ShipsWater_ShipsWater/ShipsWater` |
@@ -18,7 +18,7 @@ Path aliases used below:
 Trust these inputs in this order:
 
 1. **Installed runtime and data:** `GAME/Ostranauts_Data/Managed/Assembly-CSharp.dll` and `DATA/`.
-2. **Current decompilation:** `ASM/`. `SNAP/manifest.tsv` records the input DLLs and hashes. Its game row has SHA-256 `133a9cc94ad4f4d5db951b65249b6cdf78f53063419d836b8871b92960ec3c37`, which matches the installed DLL; `SNAP/failures.log` is empty. `reference/decompiled/LATEST` points to this snapshot.
+2. **Current decompilation:** `ASM/`. `SNAP/manifest.tsv` records the input DLLs and hashes. Its game row has SHA-256 `db6b1a14b8a3ff630205c72ac3d11387b20f4d5b4f2e4b5eef3afd4417f261d2`, which matches the installed DLL; `SNAP/failures.log` is empty. `reference/decompiled/LATEST` points to this snapshot.
 3. **Current Ship's Water decompilation:** `WATER/` (workshop item `3757331189`). Its source DLL and hash are also in the manifest. In particular, read `KioskPatch.cs`, `Balance.cs`, `Plumbing.cs`, and `ModData.cs`; do not rely on memories of an older water API.
 4. **Tank Stations source:** `REPO/src/`, `REPO/data/`, and `REPO/tools/`. The retired v0.1 `DESIGN.md` is git history, not an API reference. The deployed workshop DLL's decompilation is a comparison artifact, not the source of new changes.
 
@@ -27,7 +27,7 @@ The repo is source-only. **Never add the repo itself as a mod.** The live payloa
 Useful starting files:
 
 - Resource and transfer model: `src/Resources.cs`, `src/TankIO.cs`, `src/TransferSources.cs`, `src/TankStation.cs`.
-- Shallow ships and acquisition: `src/ShallowFuel.cs`, `src/Patch_Ship_InitShip.cs`, `src/Vouchers.cs`.
+- Shallow ships and acquisition: `src/ShallowFuel.cs`, `src/Patch_Ship_InitShip.cs`, `data/interactions/interactions_tankstations.json`.
 - Despawn protection: `src/Patch_UnregisterShip.cs`.
 - Game object model: `ASM/CondOwner.cs`, `Condition.cs`, `CondTrigger.cs`, `Ship.cs`, `Room.cs`.
 - Fluids: `ASM/GasContainer.cs`, `FluidStrings.cs`, `GUIStationRefuel.cs`.
@@ -38,7 +38,7 @@ Useful starting files:
 Run from the repo in WSL:
 
 ```bash
-cd "/mnt/c/Users/spenc/Desktop/OstranautsDrydock/TankStations"
+cd "/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts/TankStations"
 
 # New timestamped snapshot of the installed game and installed managed mod DLLs.
 # Requires ilspycmd on Linux PATH or Windows PATH (the script handles cmd.exe/wslpath).
@@ -48,13 +48,19 @@ cat reference/decompiled/LATEST
 # Compile against the installed game/BepInEx DLLs, not the decompiled csproj.
 tools/build.sh
 
+# Rebuild and run offline policy/scoop tests plus Ship's Water fault injection.
+tools/test.sh
+
+# Statically check an already-built old or new plugin DLL against installed assemblies.
+tools/check_compat.sh
+
 # Close the game first. Build Release and replace only this mod's deployed payload.
 tools/deploy.sh
 ```
 
 `tools/decompile.sh [output-directory]` accepts an explicit destination. Environment overrides are `OSTRANAUTS_DIR`, `OSTRANAUTS_WORKSHOP_DIR`, and `DECOMPILE_DIR`. Always inspect the new `manifest.tsv` and `failures.log`; a timestamp or an old line-number citation alone does not prove API currency.
 
-`tools/build.sh` accepts normal `dotnet build` arguments and supports `CONFIGURATION`; its output defaults to `src/bin/Release/netstandard2.1/TankStations.dll`. `tools/deploy.sh` always builds Release and deploys to:
+`tools/build.sh` accepts normal `dotnet build` arguments and supports `CONFIGURATION`; its output defaults to `src/bin/Release/netstandard2.1/TankStations.dll`. The project chooses a Windows `C:\...` `GameRoot` under MSBuild on Windows and `/mnt/c/...` elsewhere; an explicit `-p:GameRoot=...` from the build script remains authoritative. `tools/check_compat.sh` separately checks an existing DLL with Mono.Cecil; see `tools/compat/README.md` for coverage and limitations. `tools/deploy.sh` always builds Release and deploys to:
 
 ```text
 /mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/1022980/3781525653
@@ -117,7 +123,7 @@ Schemas for several formats are under `DATA/schemas/`; otherwise copy the curren
 
 `StarSystem.GetAllLoadedShips()` is misleadingly named: it returns every ship in `dictShips`, including shallow ones. `CrewSim.GetAllLoadedShips()` returns the separate `aLoadedShips` list populated at `Edit+`. Filter by `LoadState`, destruction, ownership, and station status explicitly.
 
-`src/ShallowFuel.cs` shows the legacy ledger approach: estimate template/save contents, update available shallow state, record kg on `ShipCO`, and reconcile when real tanks appear. `Ship.SyncFuel()` only drains realized RCS gas down toward `fShallowRCSRemass`; it is not a general He3/D2O/O2 reconciliation mechanism.
+`src/ShallowFuel.cs` shows the legacy ledger approach: estimate template/save contents, update available shallow state, record kg on `ShipCO`, and reconcile when real tanks appear. `Ship.SyncFuel()` only drains realized RCS gas down toward `fShallowRCSRemass`; it is not a general He3/D2O reconciliation mechanism. Remote shallow resources are only N2, He3, and D2O.
 
 ### Rooms and `Room.CO`
 
@@ -174,7 +180,7 @@ Fusion liquids are plain condition amounts, not `GasContainer` contents:
 
 Move bounded kg with `AddCondAmount`. Do not infer liquid mass from gas pressure. `GUIStationRefuel` exposes the same two density constants.
 
-Ship's Water adds `StatLiqH2O` and `TIsWaterVesselInstalled`. Treat it as an optional runtime dependency: test `DataHandler` for those records before enabling code, and do not reference them unconditionally in Tank Stations JSON. `WATER/Balance.cs::TankCapacity` has configurable capacities for special tank classes and only falls back to `StatVolume * 1000`; do not assume every water tank's capacity is volume × 1000.
+Ship's Water adds `StatLiqH2O` and `TIsWaterVesselInstalled`. Treat it as an optional runtime dependency: test `DataHandler` for those records before enabling code, and do not reference them unconditionally in Tank Stations JSON. `WATER/Balance.cs::TankCapacity` has configurable capacities for special tank classes and only falls back to `StatVolume * 1000`; do not assume every water tank's capacity is volume × 1000. `ShipsWaterIntegration` discovers that internal static method without a compile-time reference, retries an absent assembly, validates duplicates/signature/results, and disables a broken implementation until restart. Fallback capacity is `StatVolume * density`, which can differ from Ship's Water configured small/large capacities. Discovery and invocation timings appear in opt-in station profiling.
 
 ### Reliable generic resource detection (v0.2 rule)
 
@@ -183,7 +189,7 @@ Ship's Water adds `StatLiqH2O` and `TIsWaterVesselInstalled`. Treat it as an opt
 1. **Physical gas capability:** require `co.GasContainer != null`, positive finite `StatVolume`, valid temperature, and—for a pressure vessel—positive `StatGasPressureMax`. Exclude void rooms and filter installed/docked/contained roles separately.
 2. **Actual gas contents:** enumerate supported `StatGasMol<X>` values (or the initialized component mirror). Read/write each species independently. A vessel tag or total pressure does not prove that the contents are pure O2/N2.
 3. **Actual liquid contents:** inspect `StatSolidHe3`/`StatLiqD2O` (and optional `StatLiqH2O`) and bound by density-derived capacity.
-4. **Empty destinations:** a zero content stat is removed from `mapConds`, so contents alone cannot identify an empty tank's intended liquid. Use role CT/definition metadata for liquid type. For a generic pressure vessel, choose an explicit supported-gas acceptance policy; do not guess from an item ID or from a missing stat.
+4. **Empty destinations:** a zero content stat is removed from `mapConds`, so contents alone cannot identify an empty tank's intended liquid. Use role conditions for liquid type. `IsVessel01` is the stock generic gas-can marker; every other `IsVessel*` condition is a dedicated role, including unsupported liquid types such as `IsVesselHe`. Dedicated destinations accept only their designated resource, regardless of trace contents. Generic gas destinations use the configured **None**, **Current Contents**, or **Pollutants** policy; pollutants are exactly CO, H2SO4, NH3, and Smoke. None of these policies destroys gas or parses item names.
 5. **Roles versus contents:** CTs such as `TIsRTAO2Installed` are useful for “installed life-support destination” roles, but the transfer itself must still use `GasContainer` and exact stats. RCS discovery is spatial and uses a different role CT.
 
 This also prevents accidental venting of unwanted gases in mixed cans. Destination pressure headroom is mixture-wide; sale/drain amount is species-specific.
@@ -205,13 +211,13 @@ Important distinctions:
 
 Ship/body positions are AU. `ShipSitu.GetRangeTo`/`GetDistance` return AU; multiply by `CrewSim.KM_PER_AU` (`149597870f`) for km. `NavPOI.GetDistance(ship.objSS)` and `GetSXY` are useful for selected POIs.
 
-A **`BodyOrbit`** describes an astronomical body's orbit, parent, radius, mass, and current position/velocity. Its `aAtmospheres` layers contain `JsonAtmosphere` partial pressures in kPa and `fTemp` in K. `GetAtmosphereAtDistance(distanceFromBodyCenterAU)` interpolates those layers and returns a void atmosphere outside them. `RadiusAtmo` uses the `0.05 kPa` threshold. For a planetary scoop, calculate the pumping ship's distance to the body's center—not merely the crosshair's distance to the player—and read actual species partial pressures. `StarSystem.GetNearestBO`/`GetGreatestGravBO` and `NavModFlightDynamics` show the normal lookup pattern.
+A **`BodyOrbit`** describes an astronomical body's orbit, parent, radius, mass, and current position/velocity. Its `aAtmospheres` layers contain `JsonAtmosphere` partial pressures in kPa and `fTemp` in K. `GetAtmosphereAtDistance(distanceFromBodyCenterAU)` interpolates those layers and returns a void atmosphere outside them. `RadiusAtmo` uses the `0.05 kPa` threshold. Tank Stations deliberately samples `body.GetAtmosphereAtDistance(body.fRadius)` for its ground-level planetary conduit; ship-to-body-center distance controls only altitude/range falloff. The nav label uses the same ground sample.
 
-Vanilla has no generic fuel-scoop API. In particular, the installed `Sol` body has no `aAtmosphericValues`; a solar scoop needs an explicit v0.2 resource-yield/range rule rather than pretending `BodyOrbit.GetAtmosphereAtDistance` supplies solar He3.
+Vanilla has no generic fuel-scoop API. In particular, the installed `Sol` body has no `aAtmosphericValues`; solar collection is an explicit mod rule. Find Sol with `CrewSim.system.GetBO("Sol") ?? CrewSim.system.boStar`, update body/ship positions to `StarSystem.fEpoch`, and calculate AU distance with `ship.objSS.GetDistance(sol.dXReal, sol.dYReal)`. He3 and D2O bonuses use inverse-square falloff normalized to 1 AU, with only a stellar-radius singularity clamp and no maximum AU cutoff.
 
 ## 8. BepInEx and Harmony
 
-Tank Stations is a `BaseUnityPlugin` (`src/Plugin.cs`). BepInEx loads the deployed DLL, supplies configuration/logging and Unity `Update`; Harmony inserts prefixes/postfixes into game methods. `Harmony.CreateAndPatchAll` discovers the assembly's `[HarmonyPatch]` classes.
+Tank Stations is a `BaseUnityPlugin` (`src/Plugin.cs`). BepInEx loads the deployed DLL, supplies configuration/logging and Unity `Update`; Harmony inserts prefixes/postfixes into game methods. `Plugin.RegisterPatches` invokes `Harmony.CreateClassProcessor` separately for each `[HarmonyPatch]` class and catches registration failures, so one broken optional target does not prevent the others or kiosk stock from loading. Runtime docked/remote/scoop features likewise disable themselves independently after an API failure; core hopper/ship transfer continues.
 
 Guidelines for this rework:
 
@@ -266,12 +272,12 @@ This is the requirement map and primary API touchpoint list; consult the current
 
 | Requirement | Tier gate | Implementation touchpoints and constraints |
 |---|---|---|
-| Hopper transfer | T1+ | `station.GetCOsSafe`; every variant uses vanilla `TIsFitDolly`, with no custom fit CTs. Non-tank cargo is inert. Generic stat/`GasContainer` detection drives actual transfers. Gas is T1+, condition-based liquids are T2+. Exclude anything descended from the station via `objCOParent` when collecting ship destinations. |
-| Docked-ship transfer | T3+ | `Ship.GetAllDockedShips`, real `Edit+` tanks, dedupe/ownership/station filters, ledger/cache invalidation on dock changes. |
+| Hopper transfer | T1+ | `station.GetCOsSafe`; every variant uses vanilla `TIsFitContainerAll`, with no custom fit CTs. Non-tank cargo is inert. Generic stat/`GasContainer` detection drives actual transfers. Gas is T1+, condition-based liquids are T2+. Exclude anything descended from the station via `objCOParent` when collecting ship destinations. |
+| Docked-ship transfer | T3+ | `Ship.GetAllDockedShips`, real `Edit+` tanks, dedupe/ownership/station filters, ledger/cache invalidation on dock changes. Forward mode sources from docked ships; Reverse ON fills them from our ship. |
 | Selected-ship transfer | T4 | `GUIOrbitDraw.CrossHairTarget.Ship`; loaded real tanks versus shallow inventory/ledger; range in AU→km; current `BaseCommand.TryInstantCleanup` and private `UnregisterShip(AIShip)` patches. |
 | Room/outside filter toggle | T1+ | Mod capability condition plus persistent **state** condition read by C#. When enabled, add the station's `Room.CO` as a source; handle mixtures per species and never select room COs as ordinary cans when disabled. Nonvoid rooms are finite; void rooms expose the synced exterior atmosphere. |
-| Planetary/solar scoop | T4 | Planetary side: local `BodyOrbit` atmosphere at the ship's body-center distance, species partial pressures, and finite destination headroom. Solar side: explicit mod-defined yield/range rule; no vanilla solar-scoop resource API. Keep scoop sources separate from selected-ship victims and drain ledgers. |
-| Vouchers | T2–T4 | Station-acquisition vouchers redeem for the corresponding loose station. Data interactions call `Patch_TankStationVoucherRedeem`; consume the voucher only after the new station enters the user's drag slot. Keep this separate from negative `GUIStationRefuel` rows; vouchers do not implement fuel selling. |
-| Optional H2O | Soft dependency | Runtime checks for Ship's Water condition/CT and its capacity rules; no hard JSON dependency, no hard reference to its internal classes. Apply the same generic liquid ledger/reconciliation rules and test both installations. |
+| Planetary/solar scoop | T4 | Planetary side: ground-level atmosphere, species partial pressures, altitude falloff, and finite destination headroom. Both environments provide independent He3/D2O kg/s bonuses outside the swept-liter budget; solar uses inverse-square AU falloff without a maximum range. Keep scoop sources separate from selected-ship victims and drain ledgers. |
+| Vouchers | T2–T4 | Data interactions use `objLootModeSwitchThem` with one matching loose-station loot record. Native `CondOwner.ModeSwitch` consumes the voucher, transfers raw persistent damage/age, and performs normal slot/container/nearby-drop placement. There is no voucher C# patch and no fuel-selling connection. |
+| Optional H2O | Soft dependency | Runtime checks for Ship's Water condition/CT and its guarded capacity integration; no hard JSON or assembly dependency. Water moves only between real loaded tanks; it is neither a shallow nor remote-siphon resource. |
 
 `src/Resources.cs::ResourceCatalog` is the shared resource registry, `src/TankIO.cs` owns bounded native-unit I/O, and `src/TransferSources.cs` adapts CO, shallow-ship, and scoop sources. Keep any later resource addition centralized there rather than reviving parallel per-feature resource lists.

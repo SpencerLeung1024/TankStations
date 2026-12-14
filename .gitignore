@@ -7,6 +7,8 @@ reference/decompiled/
 artifacts/
 
 # Editor/OS cruft
+__pycache__/
+*.pyc
 *.user
 .vs/
 .vscode/

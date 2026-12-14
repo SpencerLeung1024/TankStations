@@ -11,14 +11,14 @@ namespace TankStations;
 // Spawn approach adapted from Testudo Safe Pump's Patch_Ship_InitShip: Postfix on Ship.InitShip,
 // Permission granted by Valtora, 2026-08-08
 // gated on aRooms.Count > 0 (only Edit+ loads have real items), deterministic FNV-1a rolls keyed
-// on regID so results are savescum-proof and stable across visits, floor scan for placement.
+// on regID so results are savescum-proof and stable across visits, native item-fit scan for placement.
 //
 // Ship identity at full-load time:
 // - derelicts: ship.IsDerelict() (DMGStatus == Damage.Derelict), as Testudo.
-// - haulers:   template name (ship.json.strName) in the hauler set AND registered owner ends in
-//              "Hauler" (covers "<station>Hauler" tug pilots and "<station>CargoHauler" cargo
-//              pilots). The owner check keeps bought/claimed player ships from qualifying.
-// - pirates:   template name in the pirate set AND owner == "COHOPirates" (Ceres only).
+// - haulers:   registered owner ends in "Hauler" (covers "<station>Hauler" tug pilots and
+//              "<station>CargoHauler" cargo pilots). The owner check keeps bought/claimed player
+//              ships from qualifying.
+// - pirates:   owner == "BeltPirates" (Ceres only).
 // GetShipOwner is StarSystem.dictShipOwners, which is serialized - it survives save/load.
 [HarmonyPatch(typeof(Ship), "InitShip")]
 [HarmonyAfter("com.ostranauts.shipswater")]
@@ -29,8 +29,6 @@ internal static class Patch_Ship_InitShip
     private const string SeededCond = "IsTankStationSeeded"; // ShipCO marker: anti-farm on re-dock
 
     private static readonly HashSet<string> _logged = new HashSet<string>();
-
-    // v0.2: We no longer do ship template checks. As long as the owner matches either "*Hauler" or "BeltPirates" it has a chance of spawning the respective tank station.
 
     private static void Postfix(Ship __instance)
     {
@@ -124,36 +122,57 @@ internal static class Patch_Ship_InitShip
             Verbose(regID + salt, "Spawn check: " + regID + " already has a tank station.");
             return false;
         }
-        System.Random random = new System.Random((int)num);
-        Tile tile = FindSpot(ship, random, size);
-        if (tile == null || tile.tf == null)
-        {
-            Verbose(regID + salt, "Spawn check: " + regID + " won the " + itemName + " roll but has no free " + size + "x" + size + " floor.");
-            return false;
-        }
-        CondOwner condOwner = Spawn(ship, itemName, tile, size, random);
-        if (condOwner == null)
-        {
-            return false;
-        }
-        ship.ShipCO?.SetCondAmount(SeededCond, 1.0);
-        Plugin.Log.LogInfo("[TankStations] Spawn: placed " + itemName + " on " + regID + ".");
-        return true;
-    }
-
-    private static CondOwner Spawn(Ship ship, string itemName, Tile anchor, int size, System.Random rng)
-    {
+        // Native loot placement fits the actual item; TIsLootSpawnOK only filters nearby COs.
         CondOwner condOwner = DataHandler.GetCondOwner(itemName, null, null, bLoot: false);
         if (condOwner == null)
         {
             Plugin.Log.LogError("[TankStations] Spawn: could not create " + itemName + ".");
+            return false;
+        }
+        bool placed = false;
+        try
+        {
+            if (condOwner.tf == null || condOwner.Item == null)
+            {
+                Plugin.Log.LogError("[TankStations] Spawn: created " + itemName + " without a native item to fit.");
+                return false;
+            }
+            System.Random random = new System.Random((int)num);
+            PlacementStats stats = new PlacementStats();
+            Tile tile = FindSpot(ship, random, condOwner, size, stats);
+            if (tile == null || tile.tf == null)
+            {
+                Verbose(regID + salt, "Spawn check: " + regID + " won the " + itemName + " roll but found no native fit (" + stats + ").");
+                return false;
+            }
+            if (Spawn(ship, condOwner, tile, size, random) == null)
+            {
+                return false;
+            }
+            placed = true;
+            ship.ShipCO?.SetCondAmount(SeededCond, 1.0);
+            Plugin.Log.LogInfo("[TankStations] Spawn: placed " + itemName + " on " + regID + ".");
+            return true;
+        }
+        finally
+        {
+            if (!placed && !condOwner.bDestroyed)
+            {
+                condOwner.RemoveFromCurrentHome(bForce: true);
+                condOwner.Destroy();
+            }
+        }
+    }
+
+    private static CondOwner Spawn(Ship ship, CondOwner condOwner, Tile anchor, int size, System.Random rng)
+    {
+        if (condOwner == null)
+        {
             return null;
         }
         if (condOwner.tf != null && anchor != null && anchor.tf != null)
         {
-            FootprintBounds(size, out var lo, out var hi);
-            float num = (float)(lo + hi) / 2f;
-            condOwner.tf.position = new Vector3(anchor.tf.position.x + num, anchor.tf.position.y + num, condOwner.tf.position.z);
+            condOwner.tf.position = GetSpawnPosition(condOwner, anchor, size);
         }
         ship.AddCO(condOwner, bTiles: true);
         ApplyWear(condOwner, rng);
@@ -226,8 +245,9 @@ internal static class Patch_Ship_InitShip
         return false;
     }
 
-    private static Tile FindSpot(Ship ship, System.Random rng, int size)
+    private static Tile FindSpot(Ship ship, System.Random rng, CondOwner condOwner, int size, PlacementStats stats)
     {
+        condOwner.Item.ResetTransforms(condOwner.tf.position.x, condOwner.tf.position.y);
         List<Room> list = new List<Room>();
         foreach (Room aRoom in ship.aRooms)
         {
@@ -243,13 +263,21 @@ internal static class Patch_Ship_InitShip
             List<Tile> list3 = new List<Tile>();
             foreach (Tile aTile in item.aTiles)
             {
-                if (FootprintFits(ship, item, aTile, size))
+                stats.Candidates++;
+                bool nearPortal = aTile != null && aTile.tf != null && NearPortal(ship, aTile, size);
+                if (nearPortal)
                 {
-                    list3.Add(aTile);
-                    if (!NearPortal(ship, aTile, size))
-                    {
-                        list2.Add(aTile);
-                    }
+                    stats.NearPortalPreference++;
+                }
+                if (!NativeFits(ship, condOwner, aTile, size, stats))
+                {
+                    stats.RecordRejection(aTile);
+                    continue;
+                }
+                list3.Add(aTile);
+                if (!nearPortal)
+                {
+                    list2.Add(aTile);
                 }
             }
             List<Tile> list4 = ((list2.Count > 0) ? list2 : list3);
@@ -259,6 +287,27 @@ internal static class Patch_Ship_InitShip
             }
         }
         return null;
+    }
+
+    private static bool NativeFits(Ship ship, CondOwner condOwner, Tile tile, int size, PlacementStats stats)
+    {
+        if (tile == null || tile.tf == null)
+        {
+            return false;
+        }
+        if (condOwner.Item.CheckFit(GetSpawnPosition(condOwner, tile, size), ship))
+        {
+            return true;
+        }
+        stats.NativeFitRejected++;
+        return false;
+    }
+
+    private static Vector3 GetSpawnPosition(CondOwner condOwner, Tile anchor, int size)
+    {
+        FootprintBounds(size, out var lo, out var hi);
+        float num = (float)(lo + hi) / 2f;
+        return new Vector3(anchor.tf.position.x + num, anchor.tf.position.y + num, condOwner.tf.position.z);
     }
 
     private static void FootprintBounds(int size, out int lo, out int hi)
@@ -275,39 +324,54 @@ internal static class Patch_Ship_InitShip
         }
     }
 
-    private static bool FootprintFits(Ship ship, Room room, Tile tile, int size)
+    private sealed class PlacementStats
     {
-        if (tile == null || tile.tf == null)
+        public int Candidates;
+        public int NoFloor;
+        public int UnsealedFloor;
+        public int Obstruction;
+        public int Fixture;
+        public int ItemTile;
+        public int WallOrPortal;
+        public int NearPortalPreference;
+        public int NativeFitRejected;
+
+        public void RecordRejection(Tile tile)
         {
-            return false;
-        }
-        FootprintBounds(size, out var lo, out var hi);
-        for (int i = lo; i <= hi; i++)
-        {
-            for (int j = lo; j <= hi; j++)
+            CondOwner coProps = tile?.coProps;
+            if (coProps == null || !coProps.HasCond("IsFloor"))
             {
-                Tile tile2 = ((i == 0 && j == 0) ? tile : ship.GetTileAtWorldCoords1(tile.tf.position.x + (float)i, tile.tf.position.y + (float)j, bAllowDocked: false));
-                if (tile2 == null || tile2.room != room || !IsFreeFloor(tile2))
+                NoFloor++;
+            }
+            else if (!coProps.HasCond("IsFloorSealed"))
+            {
+                UnsealedFloor++;
+            }
+            if (coProps != null)
+            {
+                if (coProps.HasCond("IsObstruction"))
                 {
-                    return false;
+                    Obstruction++;
+                }
+                if (coProps.HasCond("IsFixture"))
+                {
+                    Fixture++;
+                }
+                if (coProps.HasCond("IsItemTile"))
+                {
+                    ItemTile++;
                 }
             }
+            if (tile != null && (tile.IsWall || tile.IsPortal))
+            {
+                WallOrPortal++;
+            }
         }
-        return true;
-    }
 
-    private static bool IsFreeFloor(Tile tile)
-    {
-        if (tile == null || tile.tf == null || tile.coProps == null || tile.IsWall || tile.IsPortal)
+        public override string ToString()
         {
-            return false;
+            return $"candidates={Candidates}, noFloor={NoFloor}, unsealedFloor={UnsealedFloor}, obstruction={Obstruction}, fixture={Fixture}, IsItemTile={ItemTile}, wall/portal={WallOrPortal}, nearPortalPreference={NearPortalPreference}, nativeFitRejected={NativeFitRejected}";
         }
-        CondOwner coProps = tile.coProps;
-        if (coProps.HasCond("IsFloor") && coProps.HasCond("IsFloorSealed") && !coProps.HasCond("IsObstruction") && !coProps.HasCond("IsFixture"))
-        {
-            return !coProps.HasCond("IsItemTile");
-        }
-        return false;
     }
 
     private static bool NearPortal(Ship ship, Tile tile, int size)

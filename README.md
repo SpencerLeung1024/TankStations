@@ -10,6 +10,7 @@ Requires BepInEx and the community Workshop BepInEx bridge. Ship's Water is opti
 - [Fresh-session Ostranauts orientation](docs/OSTRANAUTS.md)
 - [v0.2 architecture](docs/ARCHITECTURE.md)
 - [Verification checklist](docs/TESTING.md)
+- [Cecil compatibility-checker coverage and limitations](tools/compat/README.md)
 - [Why slider-left fuel selling is deferred](docs/REFUEL_SELLING.md)
 
 ## Development
@@ -19,6 +20,8 @@ This repository is source-only and must **not** be installed or loaded as a mod.
 ```bash
 tools/validate.py
 tools/build.sh
+tools/test.sh          # build + offline rule and Ship's Water fault-injection tests
+tools/check_compat.sh  # Cecil-check an existing DLL against installed assemblies
 tools/deploy.sh
 ```
 
@@ -26,7 +29,7 @@ Deployment targets Workshop item `3781525653`, replacing only this mod's payload
 
 See `AGENTS.md` for repository boundaries and `docs/OSTRANAUTS.md` for environment overrides.
 
-The .csproj is hardcoded to `/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts`. You must build on the WSL side.
+The .csproj defaults to `C:\Program Files (x86)\Steam\steamapps\common\Ostranauts` for Windows MSBuild/OmniSharp and `/mnt/c/Program Files (x86)/Steam/steamapps/common/Ostranauts` on WSL. `tools/build.sh` explicitly supplies the WSL path. After changing project paths, restart the C# language server in VSCode.
 
 ## Save compatibility
 

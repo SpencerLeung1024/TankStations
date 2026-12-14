@@ -144,7 +144,7 @@
     "strName": "TankStationRedeemT2",
     "strTitle": "Redeem Mk II Voucher",
     "strDesc": "[us] [redeems] [them] for a Tank Station Mk II.",
-    "strTooltip": "Consume this voucher and immediately place one uninstalled Tank Station Mk II in your drag slot.",
+    "strTooltip": "Consume this voucher and replace it with an uninstalled Tank Station Mk II using normal mode-switch placement and nearby-drop fallback.",
     "strActionGroup": "Use",
     "fDuration": 0.00027,
     "strThemType": "Other",
@@ -154,13 +154,14 @@
     "CTTestUs": "TIsHuman",
     "CTTestThem": "TIsTankStationVoucherT2",
     "aLootItms": [],
-    "objLootModeSwitch": null
+    "objLootModeSwitch": null,
+    "objLootModeSwitchThem": "ItmTankStationT2Loose"
   },
   {
     "strName": "TankStationRedeemT3",
     "strTitle": "Redeem Mk III Voucher",
     "strDesc": "[us] [redeems] [them] for a Tank Station Mk III.",
-    "strTooltip": "Consume this voucher and immediately place one uninstalled Tank Station Mk III in your drag slot.",
+    "strTooltip": "Consume this voucher and replace it with an uninstalled Tank Station Mk III using normal mode-switch placement and nearby-drop fallback.",
     "strActionGroup": "Use",
     "fDuration": 0.00027,
     "strThemType": "Other",
@@ -170,13 +171,14 @@
     "CTTestUs": "TIsHuman",
     "CTTestThem": "TIsTankStationVoucherT3",
     "aLootItms": [],
-    "objLootModeSwitch": null
+    "objLootModeSwitch": null,
+    "objLootModeSwitchThem": "ItmTankStationT3Loose"
   },
   {
     "strName": "TankStationRedeemT4",
     "strTitle": "Redeem Mk IV Voucher",
     "strDesc": "[us] [redeems] [them] for a Tank Station Mk IV.",
-    "strTooltip": "Consume this voucher and immediately place one uninstalled Tank Station Mk IV in your drag slot.",
+    "strTooltip": "Consume this voucher and replace it with an uninstalled Tank Station Mk IV using normal mode-switch placement and nearby-drop fallback.",
     "strActionGroup": "Use",
     "fDuration": 0.00027,
     "strThemType": "Other",
@@ -186,7 +188,8 @@
     "CTTestUs": "TIsHuman",
     "CTTestThem": "TIsTankStationVoucherT4",
     "aLootItms": [],
-    "objLootModeSwitch": null
+    "objLootModeSwitch": null,
+    "objLootModeSwitchThem": "ItmTankStationT4Loose"
   },
   {
     "strName": "MSTankStationPowerOn",

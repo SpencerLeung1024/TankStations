@@ -10,7 +10,7 @@ Keep the T2–T4 station-acquisition voucher flow mod-owned and separate from `G
 
 Current v1.1 snapshot:
 
-- `reference/decompiled/20261118T023526Z/game/Assembly-CSharp/GUIStationRow.cs`
+- `reference/decompiled/20261214T052455Z/game/Assembly-CSharp/GUIStationRow.cs`
 - `.../GUIStationRefuel.cs`
 - `.../Ledger.cs` and `LedgerLI.cs`
 - `.../GasContainer.cs`
@@ -19,7 +19,7 @@ Current v1.1 snapshot:
 
 Current Ship's Water snapshot:
 
-- `reference/decompiled/20261118T023526Z/workshop/3757331189/BepInEx_plugins_ShipsWater_ShipsWater/ShipsWater/KioskPatch.cs`
+- `reference/decompiled/20261214T052455Z/workshop/3757331189/BepInEx_plugins_ShipsWater_ShipsWater/ShipsWater/KioskPatch.cs`
 - `.../Balance.cs`
 
 The installed base CTs/strings are in `Ostranauts_Data/StreamingAssets/data/condtrigs/condtrigs.json` and `strings/strings.json`.
